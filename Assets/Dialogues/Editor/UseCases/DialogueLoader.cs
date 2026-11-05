@@ -1,0 +1,54 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace Dialogues
+{
+    public static class DialogueLoader
+    {
+        public static void LoadDialog(DialogueConfig config, DialogueGraphView graphView)
+        {
+            graphView.ResetState();
+
+            if (config == null)
+            {
+                Debug.LogWarning("Dialog is null!");
+                return;
+            }
+
+            List<DialogueNodeView> nodeViews = new List<DialogueNodeView>();
+            
+            foreach (DialogueConfig.Node node in config.nodes)
+            {
+                DialogueNodeView nodeView =
+                    graphView.CreateNode(node.id, node.editorPosition);
+
+                nodeView.SetCharacterName(node.characterName);
+                nodeView.SetMessage(node.message);
+                nodeView.SetImage(node.image);
+
+                foreach (string choice in node.choices)
+                {
+                    nodeView.CreateChoice(choice);
+                }
+
+                nodeViews.Add(nodeView);
+            }
+
+            foreach (DialogueConfig.Edge edge in config.edges)
+            {
+                string outputId = edge.outputNodeId;
+                DialogueNodeView outputNode = nodeViews.First(it => it.GetId() == outputId);
+
+                string inputId = edge.inputNodeId;
+                DialogueNodeView inputNode = nodeViews.First(it => it.GetId() == inputId);
+
+                int outputIndex = edge.outputIndex;
+                graphView.CreateEdge(outputNode, outputIndex, inputNode);
+            }
+
+            graphView.SetRootNode(config.rootId);
+        }
+    }
+}

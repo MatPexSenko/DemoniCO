@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad5668a972734f62b75a9ef3cce9110c, type: 3}
+  m_Name: ZoneCatalog
+  m_EditorClassIdentifier: LevelGenerator::ZoneCatalog
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects:
+    - {fileID: 11400000, guid: 653a0a1e37a2bb34a8de2e6a7a22f9c4, type: 2}
+    - {fileID: 11400000, guid: fb396b35ae7e8754682d5b47568ec6ff, type: 2}
+    - {fileID: 11400000, guid: 44eda6a60ad52fb4282a159f60e1b25d, type: 2}
+    - {fileID: 11400000, guid: 733eaca6b60183e45979cfec759556ed, type: 2}
+    - {fileID: 11400000, guid: 7d6fc04974e0c6c48885a1d87ca6bb29, type: 2}
+    - {fileID: 11400000, guid: 9a1573e5f6d05854b8ddd3f43db34347, type: 2}
+    - {fileID: 11400000, guid: 27398f39b80b3e441835ece4c94e361c, type: 2}
+    - {fileID: 11400000, guid: bb8ee1a320440e14a8a008f434671a48, type: 2}
+    - {fileID: 11400000, guid: 3cc5e32118344354dbb6cc9e6a280617, type: 2}
+    - {fileID: 11400000, guid: 8f32d77cdca2b5f4e849da6bf0688b99, type: 2}
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: _zones
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[Zones, LevelGenerator],[System.Collections.Generic.List`1[[RoomConfig,
+        LevelGenerator]], mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.EnumEqualityComparer`1[[Zones, LevelGenerator]],
+        mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 1
+    - Name: $v
+      Entry: 7
+      Data: 2|System.Collections.Generic.List`1[[RoomConfig, LevelGenerator]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 10
+    - Name: 
+      Entry: 10
+      Data: 0
+    - Name: 
+      Entry: 10
+      Data: 1
+    - Name: 
+      Entry: 10
+      Data: 2
+    - Name: 
+      Entry: 10
+      Data: 3
+    - Name: 
+      Entry: 10
+      Data: 4
+    - Name: 
+      Entry: 10
+      Data: 5
+    - Name: 
+      Entry: 10
+      Data: 6
+    - Name: 
+      Entry: 10
+      Data: 7
+    - Name: 
+      Entry: 10
+      Data: 8
+    - Name: 
+      Entry: 10
+      Data: 9
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
