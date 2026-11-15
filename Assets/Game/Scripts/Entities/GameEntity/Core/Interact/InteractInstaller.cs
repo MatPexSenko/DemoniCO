@@ -10,9 +10,7 @@ namespace Game
         public void Install(IGameEntity entity)
         {
             entity.AddInteractibleTag();
-            entity.AddInteractCondition(new AndExpression<IGameEntity>());
-            entity.AddInteractAction(new CompositeAction<IGameEntity>());
-            entity.AddInteractEvent(new Event<IGameEntity>());
+            entity.AddInteractCommand(new Command<IGameEntity>());
         }
     }
 }

@@ -40,24 +40,62 @@ namespace Game
             _playerInput.CoreInput.Run.performed += RunStart;
             _playerInput.CoreInput.Run.canceled += RunEnd;
             
-            _playerInput.CoreInput.Crouch.performed += Crouch;
-            _playerInput.CoreInput.Crouch.canceled += Crouch;
+            // _playerInput.CoreInput.Crouch.performed += Crouch;
+            // _playerInput.CoreInput.Crouch.canceled += Crouch;
 
             _playerInput.CoreInput.Interact.performed += Interact;
-            _playerInput.CoreInput.Drop.performed += DropItem;
 
             _playerInput.CoreInput.Fire.performed += Fire;
 
+            _playerInput.CoreInput.PickMop.performed += ChangeActiveWeaponMop;
+            _playerInput.CoreInput.PickTrashBag.performed += ChangeActiveWeaponTrashBag;
+            _playerInput.CoreInput.PickHands.performed += ChangeActiveWeaponHands;
+
+            _playerInput.CoreInput.ResetWeapon.performed += ResetWeapon;
+        }
+
+        private void ChangeActiveWeaponHands(InputAction.CallbackContext obj)
+        {
+            var x = _entity.GetActiveSlot();
+            x.Value.GetChangeWeaponCommand().Invoke();
+            if (_entity.TryGetHandsSlot(out IVariable<IWeaponEntity> hands))
+            {
+                x.Value = hands.Value;
+            }
+        }
+
+        private void ResetWeapon(InputAction.CallbackContext obj)
+        {
+            if (_entity.TryGetActiveSlot(out IReactiveVariable<IWeaponEntity> weapon) && weapon.Value!=null)
+            {
+                weapon.Value.GetresetCommand().Invoke();
+            }
+        }
+
+        private void ChangeActiveWeaponMop(InputAction.CallbackContext obj)
+        {
+            var x = _entity.GetActiveSlot();
+            x.Value.GetChangeWeaponCommand().Invoke();
+
+            if (_entity.TryGetMopSlot(out IVariable<IWeaponEntity> mop))
+            {
+                x.Value = mop.Value;
+            }
+        }
+        
+        private void ChangeActiveWeaponTrashBag(InputAction.CallbackContext obj)
+        {
+            var x = _entity.GetActiveSlot();
+            x.Value.GetChangeWeaponCommand().Invoke();
+            if (_entity.TryGetTrashBagSlot(out IVariable<IWeaponEntity> bag))
+            {
+                x.Value = bag.Value;
+            }
         }
 
         private void Fire(InputAction.CallbackContext obj)
         {
             _entity.FireWithWeapon();
-        }
-
-        private void DropItem(InputAction.CallbackContext obj)
-        {
-            _entity.Drop();
         }
 
         private void Interact(InputAction.CallbackContext obj)
@@ -75,7 +113,6 @@ namespace Game
             _entity.GetMoveSpeed().Value *= 1.4f;
 
         }
-
         private void OnDisable()
         {
             _playerInput.CoreInput.Jump.performed -= Jump;
@@ -83,16 +120,21 @@ namespace Game
             _playerInput.CoreInput.Run.performed -= RunStart;
             _playerInput.CoreInput.Run.canceled -= RunEnd;
 
-            _playerInput.CoreInput.Crouch.performed -= Crouch;
-            _playerInput.CoreInput.Crouch.canceled -= Crouch;
+            // _playerInput.CoreInput.Crouch.performed -= Crouch;
+            // _playerInput.CoreInput.Crouch.canceled -= Crouch;
             
             _playerInput.CoreInput.Interact.performed -= Interact;
-            _playerInput.CoreInput.Drop.performed -= DropItem;
             
             _playerInput.CoreInput.Fire.performed -= Fire;
+            
+            _playerInput.CoreInput.PickMop.performed -= ChangeActiveWeaponMop;
+            _playerInput.CoreInput.PickTrashBag.performed -= ChangeActiveWeaponTrashBag;
+            _playerInput.CoreInput.PickHands.performed -= ChangeActiveWeaponHands;
+            
+            _playerInput.CoreInput.ResetWeapon.performed -= ResetWeapon;
         }
 
-        private void Crouch(InputAction.CallbackContext obj)
+        private void Crouch()
         {
             _entity.GetCrouchRequest().Invoke();
         }
@@ -106,6 +148,11 @@ namespace Game
         private void Update()
         {
             HandleKeyboard();
+
+            if (_playerInput.CoreInput.Crouch.IsPressed())
+            {
+                Crouch();
+            }
         }
 
         private void HandleKeyboard()

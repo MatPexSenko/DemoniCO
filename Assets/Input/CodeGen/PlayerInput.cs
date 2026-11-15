@@ -158,18 +158,45 @@ namespace Game
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Drop"",
+                    ""name"": ""Fire"",
                     ""type"": ""Button"",
-                    ""id"": ""898f7988-0f01-4fdd-b2a3-dd6ba30be079"",
+                    ""id"": ""9d2c0f97-5bca-4ce5-b4a5-827bdd99ed17"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Fire"",
+                    ""name"": ""PickMop"",
                     ""type"": ""Button"",
-                    ""id"": ""9d2c0f97-5bca-4ce5-b4a5-827bdd99ed17"",
+                    ""id"": ""82179a60-c5a8-40a8-b11c-d27bd41f3ed9"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PickTrashBag"",
+                    ""type"": ""Button"",
+                    ""id"": ""f7df11ec-87cf-4aa0-ab6a-e4fa2200e717"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ResetWeapon"",
+                    ""type"": ""Button"",
+                    ""id"": ""6e648ba1-3774-4297-88c3-2a781bb9b762"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PickHands"",
+                    ""type"": ""Button"",
+                    ""id"": ""9bca5d2a-649c-40ed-b116-48b4efa7fef4"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -345,22 +372,11 @@ namespace Game
                 {
                     ""name"": """",
                     ""id"": ""70f43862-95ea-4df0-a91f-529b1fbfbd92"",
-                    ""path"": ""<Keyboard>/e"",
+                    ""path"": ""<Keyboard>/f"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard"",
                     ""action"": ""Interact"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""3b2192dd-0083-42b2-9c03-b804a39a01f7"",
-                    ""path"": ""<Keyboard>/q"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard"",
-                    ""action"": ""Drop"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -372,6 +388,50 @@ namespace Game
                     ""processors"": """",
                     ""groups"": "";Keyboard"",
                     ""action"": ""Fire"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0965ed3f-0ac3-47bc-b142-06eb821a32b5"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard"",
+                    ""action"": ""PickMop"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ade24a9b-09d5-4f0a-b51b-6a8d83dab420"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard"",
+                    ""action"": ""PickTrashBag"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""367439c0-64c5-4ec2-ace3-6f340232eb18"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard"",
+                    ""action"": ""ResetWeapon"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b70bdeed-9065-41ab-86b9-14d9c6cb3844"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard"",
+                    ""action"": ""PickHands"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -401,8 +461,11 @@ namespace Game
             m_CoreInput_Run = m_CoreInput.FindAction("Run", throwIfNotFound: true);
             m_CoreInput_Crouch = m_CoreInput.FindAction("Crouch", throwIfNotFound: true);
             m_CoreInput_Interact = m_CoreInput.FindAction("Interact", throwIfNotFound: true);
-            m_CoreInput_Drop = m_CoreInput.FindAction("Drop", throwIfNotFound: true);
             m_CoreInput_Fire = m_CoreInput.FindAction("Fire", throwIfNotFound: true);
+            m_CoreInput_PickMop = m_CoreInput.FindAction("PickMop", throwIfNotFound: true);
+            m_CoreInput_PickTrashBag = m_CoreInput.FindAction("PickTrashBag", throwIfNotFound: true);
+            m_CoreInput_ResetWeapon = m_CoreInput.FindAction("ResetWeapon", throwIfNotFound: true);
+            m_CoreInput_PickHands = m_CoreInput.FindAction("PickHands", throwIfNotFound: true);
         }
 
         ~@PlayerInput()
@@ -490,8 +553,11 @@ namespace Game
         private readonly InputAction m_CoreInput_Run;
         private readonly InputAction m_CoreInput_Crouch;
         private readonly InputAction m_CoreInput_Interact;
-        private readonly InputAction m_CoreInput_Drop;
         private readonly InputAction m_CoreInput_Fire;
+        private readonly InputAction m_CoreInput_PickMop;
+        private readonly InputAction m_CoreInput_PickTrashBag;
+        private readonly InputAction m_CoreInput_ResetWeapon;
+        private readonly InputAction m_CoreInput_PickHands;
         /// <summary>
         /// Provides access to input actions defined in input action map "CoreInput".
         /// </summary>
@@ -532,13 +598,25 @@ namespace Game
             /// </summary>
             public InputAction @Interact => m_Wrapper.m_CoreInput_Interact;
             /// <summary>
-            /// Provides access to the underlying input action "CoreInput/Drop".
-            /// </summary>
-            public InputAction @Drop => m_Wrapper.m_CoreInput_Drop;
-            /// <summary>
             /// Provides access to the underlying input action "CoreInput/Fire".
             /// </summary>
             public InputAction @Fire => m_Wrapper.m_CoreInput_Fire;
+            /// <summary>
+            /// Provides access to the underlying input action "CoreInput/PickMop".
+            /// </summary>
+            public InputAction @PickMop => m_Wrapper.m_CoreInput_PickMop;
+            /// <summary>
+            /// Provides access to the underlying input action "CoreInput/PickTrashBag".
+            /// </summary>
+            public InputAction @PickTrashBag => m_Wrapper.m_CoreInput_PickTrashBag;
+            /// <summary>
+            /// Provides access to the underlying input action "CoreInput/ResetWeapon".
+            /// </summary>
+            public InputAction @ResetWeapon => m_Wrapper.m_CoreInput_ResetWeapon;
+            /// <summary>
+            /// Provides access to the underlying input action "CoreInput/PickHands".
+            /// </summary>
+            public InputAction @PickHands => m_Wrapper.m_CoreInput_PickHands;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -586,12 +664,21 @@ namespace Game
                 @Interact.started += instance.OnInteract;
                 @Interact.performed += instance.OnInteract;
                 @Interact.canceled += instance.OnInteract;
-                @Drop.started += instance.OnDrop;
-                @Drop.performed += instance.OnDrop;
-                @Drop.canceled += instance.OnDrop;
                 @Fire.started += instance.OnFire;
                 @Fire.performed += instance.OnFire;
                 @Fire.canceled += instance.OnFire;
+                @PickMop.started += instance.OnPickMop;
+                @PickMop.performed += instance.OnPickMop;
+                @PickMop.canceled += instance.OnPickMop;
+                @PickTrashBag.started += instance.OnPickTrashBag;
+                @PickTrashBag.performed += instance.OnPickTrashBag;
+                @PickTrashBag.canceled += instance.OnPickTrashBag;
+                @ResetWeapon.started += instance.OnResetWeapon;
+                @ResetWeapon.performed += instance.OnResetWeapon;
+                @ResetWeapon.canceled += instance.OnResetWeapon;
+                @PickHands.started += instance.OnPickHands;
+                @PickHands.performed += instance.OnPickHands;
+                @PickHands.canceled += instance.OnPickHands;
             }
 
             /// <summary>
@@ -624,12 +711,21 @@ namespace Game
                 @Interact.started -= instance.OnInteract;
                 @Interact.performed -= instance.OnInteract;
                 @Interact.canceled -= instance.OnInteract;
-                @Drop.started -= instance.OnDrop;
-                @Drop.performed -= instance.OnDrop;
-                @Drop.canceled -= instance.OnDrop;
                 @Fire.started -= instance.OnFire;
                 @Fire.performed -= instance.OnFire;
                 @Fire.canceled -= instance.OnFire;
+                @PickMop.started -= instance.OnPickMop;
+                @PickMop.performed -= instance.OnPickMop;
+                @PickMop.canceled -= instance.OnPickMop;
+                @PickTrashBag.started -= instance.OnPickTrashBag;
+                @PickTrashBag.performed -= instance.OnPickTrashBag;
+                @PickTrashBag.canceled -= instance.OnPickTrashBag;
+                @ResetWeapon.started -= instance.OnResetWeapon;
+                @ResetWeapon.performed -= instance.OnResetWeapon;
+                @ResetWeapon.canceled -= instance.OnResetWeapon;
+                @PickHands.started -= instance.OnPickHands;
+                @PickHands.performed -= instance.OnPickHands;
+                @PickHands.canceled -= instance.OnPickHands;
             }
 
             /// <summary>
@@ -733,19 +829,40 @@ namespace Game
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnInteract(InputAction.CallbackContext context);
             /// <summary>
-            /// Method invoked when associated input action "Drop" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-            /// </summary>
-            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-            void OnDrop(InputAction.CallbackContext context);
-            /// <summary>
             /// Method invoked when associated input action "Fire" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
             /// </summary>
             /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnFire(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "PickMop" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnPickMop(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "PickTrashBag" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnPickTrashBag(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "ResetWeapon" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnResetWeapon(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "PickHands" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnPickHands(InputAction.CallbackContext context);
         }
     }
 }

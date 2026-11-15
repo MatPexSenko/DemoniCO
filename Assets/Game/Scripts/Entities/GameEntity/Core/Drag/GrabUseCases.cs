@@ -6,16 +6,13 @@ namespace Game
 {
     public static class GrabUseCases
     {
-        public static bool Drop(this IGameEntity holder, Vector3 impulse = default)
+        public static bool Drop(this IGameEntity holder)
         {
-            IVariable<IGameEntity> hand = holder.GetDragItem();
-            IGameEntity item = hand.Value;
+            IGameEntity item = holder.GetDragItem().Value;
             if (item == null)
                 return false;
-            
-            IVariable<Transform> itemTransform = item.GetDragPosition();
-            
-            itemTransform.Value = null;
+
+            item.GetInteractor().Value = null;
             holder.GetDragItem().Value = null;
 
             // 1. Отцепляем от руки и ставим в точку дропа
@@ -38,11 +35,15 @@ namespace Game
             // hand.Value = null;
             return true;
         }
-        
-        public static void Throw(IGameEntity item, Vector3 velocity)
+
+        public static void Grab(this IGameEntity character, IGameEntity item)
         {
-            item.GetThrowVelocity().Value = velocity;   // сначала скорость
-            item.GetDragPosition().Value = null;        // потом отпускаем
+            if (item != null)
+            {
+                item.GetDragCommand().Invoke(character);
+            }
         }
+        
+        public static bool IsDragable(this IGameEntity entity) => entity.HasDraggableTag();
     }
 }

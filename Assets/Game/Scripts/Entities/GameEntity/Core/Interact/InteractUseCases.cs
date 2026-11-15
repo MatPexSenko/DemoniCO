@@ -17,7 +17,7 @@ namespace Game
         {
             if (collider.TryGetComponent(out IGameEntity entity) && entity.HasInteractibleTag())
             {
-                entity.GetInteractAction().Invoke(entity);
+                entity.GetInteractCommand().Invoke(entity);
                 return true;
             }
 
@@ -26,11 +26,9 @@ namespace Game
         
         public static void InteractWith(this IGameEntity character, IGameEntity interactible)
         {
-            if (interactible != null && interactible.HasInteractibleTag() &&
-                interactible.GetInteractCondition().Invoke(character))
+            if (interactible != null && interactible.HasInteractibleTag())
             {
-                interactible.GetInteractAction().Invoke(character);
-                interactible.GetInteractEvent()?.Invoke(character);
+                interactible.GetInteractCommand().Invoke(character);
             }
         }
         

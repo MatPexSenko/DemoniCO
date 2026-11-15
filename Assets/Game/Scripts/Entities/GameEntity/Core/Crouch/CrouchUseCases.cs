@@ -8,7 +8,7 @@ namespace Game
         {
             entity.GetIsCrouch().Value = health;
             
-            entity.GetCharacterController().height = health ? 0.5f : 2;
+            entity.GetCharacterController().height = health ? 0.5f : 1.5f;
         }
     }
 }

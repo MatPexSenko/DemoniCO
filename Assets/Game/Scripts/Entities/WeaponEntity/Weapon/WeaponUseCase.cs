@@ -6,10 +6,9 @@ namespace Game
 {
    public static class WeaponUseCase
     {
-        
         public static void FireWithWeapon(this IGameEntity entity)
         {
-            entity.GetWeapon().Value?.Fire();
+            entity.GetActiveSlot().Value?.Fire();
         }
         
         public static bool PickUpWeapon(this IGameEntity character, IGameEntity pickUp)
@@ -24,10 +23,11 @@ namespace Game
 
             WeaponEntity weapon = pickUp.GetWeaponPrefab();
 
+            weapon.Install();
+
             weapon.GetOwner().Value = character;
 
             weaponVariable.Value = weapon;
-            Debug.Log("Выключил");
             return true;
         }
     }

@@ -15,8 +15,6 @@ namespace Game
         {
             _transformInstaller.Install(entity);
             _interactibleInstaller.Install(entity);
-            
-            entity.GetInteractAction().Add(_ => Debug.Log("Interactible"));
         }
     }
 }

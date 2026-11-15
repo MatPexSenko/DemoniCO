@@ -28,6 +28,9 @@ namespace Game
 
         [SerializeField]
         private ParticleSystem _bloodVfx;
+        
+        [SerializeField]
+        private GameObject _mop, _trashBag;
 
         [Header("Canvas")]
         [SerializeField]
@@ -45,7 +48,29 @@ namespace Game
                 _animator.SetFloat(IsZMovingHash, dir.z);
             }).AddTo(_disposables);
             
-            entity.GetWeapon().Observe(weapon => _weaponVisual.SetActive(weapon!= null)).AddTo(_disposables);
+            entity.GetActiveSlot().Observe(weapon => _weaponVisual.SetActive(weapon!= null)).AddTo(_disposables);
+            entity.GetActiveSlot().Observe(weapon => SetWeapon(weapon)).AddTo(_disposables);
+        }
+
+        private void SetWeapon(IWeaponEntity weapon)
+        {
+            if (weapon==null)
+                return;
+            
+            if (weapon.HasMopTag())
+            {
+                _mop.gameObject.SetActive(true);
+                _trashBag.SetActive(false);
+                return;
+            }
+            if (weapon.HasTrashBagTag())
+            {
+                _mop.gameObject.SetActive(false);
+                _trashBag.SetActive(true);
+                return;
+            }
+            _mop.gameObject.SetActive(false);
+            _trashBag.SetActive(false);
         }
         
         public override void Uninstall(IGameEntity entity)

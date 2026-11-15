@@ -5,6 +5,11 @@ using UnityEngine;
 
 public partial class CharacterInstaller : GameEntityInstaller
 {
+    [Header("Начальные пушки")] 
+    [SerializeField]
+    private WeaponEntity _mopEntity, _trashBagEntity, _handsEntity;
+    
+    [Header("=======================")]
     [SerializeField]
     private TransformInstaller _transformInstaller;
     
@@ -43,9 +48,13 @@ public partial class CharacterInstaller : GameEntityInstaller
     private Transform _dragTransform;
     
     [SerializeField]
+    private DetectDragableRaycastInstaller _dragableRaycastInstaller;
+    
+    [SerializeField]
     private DetectInteractibleRaycastInstaller _raycastInstaller;
-
-    [SerializeField] private ReactiveVariable<float> _stamina;
+    
+    [SerializeField]
+    private StaminaInstaller _staminaInstaller;
 
     public override void Install(IGameEntity entity)
     {
@@ -58,8 +67,6 @@ public partial class CharacterInstaller : GameEntityInstaller
         
         entity.AddBehaviour<RotateBehavior>();
         
-        entity.AddStamina(_stamina);
-        
         _healthInstaller.Install(entity);
         _characterControllerInstaller.Install(entity);
         _gravityInstaller.Install(entity);
@@ -68,11 +75,21 @@ public partial class CharacterInstaller : GameEntityInstaller
         _crouchInstaller.Install(entity);
         _raycastInstaller.Install(entity);
         _pushInstaller.Install(entity);
+        _dragableRaycastInstaller.Install(entity);
+        _staminaInstaller.Install(entity);
         
         entity.AddDragItem(new Variable<IGameEntity>());
-        entity.AddDragPosition(new Variable<Transform>(_dragTransform));
+        entity.AddDragPosition(new TransformPositionVariable(_dragTransform));
+        entity.AddDragRotation(new TransformRotationVariable(_dragTransform));
         
         
         entity.AddWeapon(new ReactiveVariable<IWeaponEntity>(_weapon));
+        
+        
+        entity.AddMopSlot(new Variable<IWeaponEntity>(_mopEntity));
+        entity.AddTrashBagSlot(new Variable<IWeaponEntity>(_trashBagEntity));
+        entity.AddHandsSlot(new Variable<IWeaponEntity>(_handsEntity));
+        
+        entity.AddActiveSlot(new ReactiveVariable<IWeaponEntity>( _handsEntity));
     }
 }

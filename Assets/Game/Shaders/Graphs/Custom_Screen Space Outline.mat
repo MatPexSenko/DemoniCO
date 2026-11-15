@@ -31,12 +31,12 @@ Material:
     m_Floats:
     - _ColorThreshold: 0.95
     - _ColorWeight: 0
-    - _DepthStrength: 33
+    - _DepthStrength: 18.2
     - _DepthThreshold: 0.003
     - _DepthWeight: 1
-    - _NormalThreshold: 0.4
+    - _NormalThreshold: 0.93
     - _NormalWeight: 1
-    - _OutlineThickness: 1.86
+    - _OutlineThickness: 0.5
     - _Overlay: 1
     - _UseColor: 1
     - _UseDepth: 1

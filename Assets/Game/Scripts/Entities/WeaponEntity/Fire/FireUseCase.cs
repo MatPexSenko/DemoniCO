@@ -4,11 +4,7 @@
     {
         public static void Fire(this IWeaponEntity weapon)
         {
-            if (weapon.GetFireCondition().Invoke())
-            {
-                weapon.GetFireAction().Invoke();
-                weapon.GetFireEvent().Invoke();
-            }
+           weapon.GetFireCommand().Invoke();
         }
     }
 }

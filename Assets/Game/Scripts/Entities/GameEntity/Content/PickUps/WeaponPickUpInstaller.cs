@@ -21,8 +21,9 @@ namespace Game
             
             entity.AddWeaponPrefab( _weaponPrefab);
 
-            entity.GetInteractCondition().Add(target => target.HasCharacterTag());
-            entity.GetInteractAction().Add((target) => target.PickUpWeapon(entity));
+            entity.GetInteractCommand()
+                .AddCondition(target => target.HasCharacterTag())
+                .AddAction((target) => target.PickUpWeapon(entity));
         }
     }
 }

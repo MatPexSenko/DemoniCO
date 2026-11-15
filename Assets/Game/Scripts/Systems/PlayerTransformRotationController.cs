@@ -48,7 +48,7 @@ namespace Game
             float mouseY = mouseInput.y * _lookSensitivity;
             
             cameraRotation += mouseY;
-            cameraRotation = Mathf.Clamp(cameraRotation, -55f, 55f);
+            cameraRotation = Mathf.Clamp(cameraRotation, -65f, 60f);
             
             _camera.localRotation = Quaternion.Euler(-cameraRotation, 0f, 0f);
 
