@@ -19,16 +19,11 @@ namespace Game
             
             _playerInput = new PlayerInput();
             
-            var map = _playerInput.asset.FindActionMap("CoreInput");
-            
-            if (map == null)
-            {
-                return;
-            }
-        
-            _playerInput.asset.Disable();
-            map.Enable();
+        }
 
+        private void OnEnable()
+        {
+            _playerInput.CoreInput.Enable();
 
             _playerInput.CoreInput.Jump.performed += Jump;
 
@@ -46,7 +41,7 @@ namespace Game
             _playerInput.CoreInput.PickTrashBag.performed += ChangeActiveWeaponTrashBag;
             _playerInput.CoreInput.PickHands.performed += ChangeActiveWeaponHands;
 
-            _playerInput.CoreInput.ResetWeapon.performed += ResetWeapon;
+            _playerInput.CoreInput.ResetWeapon.performed += SecondaryFire;
         }
 
         private void ChangeActiveWeaponHands(InputAction.CallbackContext obj)
@@ -54,9 +49,9 @@ namespace Game
             _player?.Get<WeaponInventoryComponent>().TrySelectActiveSlot(WeaponType.Hands);
         }
 
-        private void ResetWeapon(InputAction.CallbackContext obj)
+        private void SecondaryFire(InputAction.CallbackContext obj)
         {
-
+            _player?.Get<FireComponent>().SecondaryFire();
         }
 
         private void ChangeActiveWeaponMop(InputAction.CallbackContext obj)
@@ -107,7 +102,13 @@ namespace Game
             _playerInput.CoreInput.PickTrashBag.performed -= ChangeActiveWeaponTrashBag;
             _playerInput.CoreInput.PickHands.performed -= ChangeActiveWeaponHands;
             
-            _playerInput.CoreInput.ResetWeapon.performed -= ResetWeapon;
+            _playerInput.CoreInput.ResetWeapon.performed -= SecondaryFire;
+            _playerInput.asset.Disable();
+        }
+
+        private void OnDestroy()
+        {
+            _playerInput?.Dispose();
         }
 
         private void Crouch()

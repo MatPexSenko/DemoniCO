@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 namespace Game.GameEntities
 {
@@ -6,6 +7,8 @@ namespace Game.GameEntities
     {
         private readonly Transform _firePoint;
         private ICondition _condition;
+        
+        public event Action OnFire;
         
         private readonly WeaponInventoryComponent _weaponInventoryComponent;
 
@@ -29,8 +32,20 @@ namespace Game.GameEntities
 
         public void Fire()
         {
-            if (_condition.Evaluate())
-                _weaponInventoryComponent.ActiveTool.PrimaryFire();
+            if (_condition?.Evaluate() == true)
+            {
+                _weaponInventoryComponent.ActiveTool?.PrimaryFire();
+                OnFire?.Invoke();
+            }
+        }
+
+        public void SecondaryFire()
+        {
+            if (_condition?.Evaluate() == true)
+            {
+                _weaponInventoryComponent.ActiveTool?.SecondaryFire();
+            }
+                
         }
     }
 }

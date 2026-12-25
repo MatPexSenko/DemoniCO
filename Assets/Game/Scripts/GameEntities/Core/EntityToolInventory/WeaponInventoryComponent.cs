@@ -1,7 +1,6 @@
 using System;
 using Game.WeaponEntities;
 using Modules.Equipments;
-using UnityEngine;
 using Zenject;
 
 namespace Game
@@ -16,7 +15,7 @@ namespace Game
     }
     public sealed class WeaponInventoryComponent : IInitializable
     {
-        public event Action ActiveToolChanged;
+        public event Action<WeaponType> ActiveToolChanged;
         
         private readonly Equipment<WeaponType, WeaponEntity> _tools = new();
         public WeaponType ActiveSlot { get; private set; } = WeaponType.Hands;
@@ -66,15 +65,15 @@ namespace Game
             if (_settings.HasSpecialSlot && _settings.Special != null)
                 _tools.Add(WeaponType.Special, _settings.Special);
 
-            if (ActiveTool == null)
+            if (ActiveTool != null)
             {
-                foreach (var pair in _tools)
-                {
-                    TrySelectActiveSlot(pair.Key);
-                    break;
-                }
+                ActiveTool.Select();
+                return;
             }
-            ActiveTool?.Select();
+
+            foreach (var pair in _tools)
+                if (TrySelectActiveSlot(pair.Key))
+                    break;
         }
         
         public bool IsSlotEnabled(WeaponType slot)
@@ -94,13 +93,20 @@ namespace Game
         {
             var previous = TryGetTool(tool.Slot);
             
-            if (previous != tool)
-            {
-                previous.Deselect();
-                ActiveToolChanged?.Invoke();
-            }
+            if (previous == tool)
+                return;
+
+            bool activate = ActiveTool == null || ActiveSlot == tool.Slot;
+            if (activate)
+                previous?.Deselect();
+
             _tools.Set(tool.Slot, tool);
+            if (!activate)
+                return;
+
+            ActiveSlot = tool.Slot;
             tool.Select();
+            ActiveToolChanged?.Invoke(ActiveSlot);
         }
 
         public void TryEquip(WeaponEntity tool)
@@ -132,10 +138,10 @@ namespace Game
             if (ActiveSlot == slot)
                 return;
 
+            ActiveTool?.Deselect();
             ActiveSlot = slot;
-            
-            Debug.Log(ActiveSlot + " is now active");
-            ActiveToolChanged?.Invoke();
+            ActiveTool.Select();
+            ActiveToolChanged?.Invoke(ActiveSlot);
         }
     }
 }

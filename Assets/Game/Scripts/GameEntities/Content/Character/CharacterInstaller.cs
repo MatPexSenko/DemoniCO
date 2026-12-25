@@ -52,10 +52,18 @@ namespace Game.GameEntities
             this.Container.BindInterfacesAndSelfTo<TeamComponent>().AsSingle().WithArguments(_teamType);
             this.Container.BindInterfacesAndSelfTo<CharacterMotor>().AsSingle().WithArguments(_characterController,_moveSettings);
             this.Container.BindInterfacesAndSelfTo<FireComponent>().AsSingle().WithArguments(_firePoint);
-            this.Container.BindInterfacesAndSelfTo<WeaponInventoryComponent>().AsSingle().WithArguments(CreateWeapon(_weapons.ToArray()));
-            this.Container.BindInterfacesAndSelfTo<StatsComponent>().AsSingle().WithArguments(_statsSettings);
-            //this.Container.BindInterfacesAndSelfTo<ToolSwapComponent>().AsSingle().WithArguments(Camera.main.transform);
             this.Container.BindInterfacesAndSelfTo<DragComponent>().AsSingle().WithArguments(_dragTransform);
+            this.Container.BindInterfacesAndSelfTo<StatsComponent>().AsSingle().WithArguments(_statsSettings);
+            
+            Container.Bind<WeaponInventoryComponent.Settings>()
+                .FromMethod(_ => CreateWeapon(_weapons.ToArray()))
+                .AsSingle();
+
+            Container.BindInterfacesAndSelfTo<WeaponInventoryComponent>()
+                .AsSingle();
+            
+            //this.Container.BindInterfacesAndSelfTo<ToolSwapComponent>().AsSingle().WithArguments(Camera.main.transform);
+            
         }
 
         public WeaponInventoryComponent.Settings CreateWeapon(WeaponConfig[] installer)
