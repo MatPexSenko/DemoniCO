@@ -3,7 +3,9 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Switch
+  - Draggable
   layers:
   - Default
   - TransparentFX
@@ -12,9 +14,9 @@ TagManager:
   - Water
   - UI
   - Player
-  - 
+  - Draggable
   - WashObjects
-  - 
+  - Arms
   - 
   - 
   - 

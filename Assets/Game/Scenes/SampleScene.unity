@@ -2466,7 +2466,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69a79da7f3c84064b674eb7f5b72b0d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.MoveController
-  _entity: {fileID: 8460719797140545946}
+  _player: {fileID: 0}
   _camera: {fileID: 1331422816}
 --- !u!4 &1244855510
 Transform:
@@ -2495,7 +2495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: adebad258fd5480289a17dddc9aafb8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.PlayerTransformRotationController
-  _playerModel: {fileID: 8460719797140545946}
+  _player: {fileID: 0}
   _camera: {fileID: 1331422816}
 --- !u!1001 &1270167439
 PrefabInstance:
@@ -4265,7 +4265,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8744454768884653902, guid: 9d97879a7f728744f9f8f6da0d3dff46, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.2658997
+      value: 5.49
       objectReference: {fileID: 0}
     - target: {fileID: 8744454768884653902, guid: 9d97879a7f728744f9f8f6da0d3dff46, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4273,7 +4273,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8744454768884653902, guid: 9d97879a7f728744f9f8f6da0d3dff46, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -15.4881
+      value: -17.97
       objectReference: {fileID: 0}
     - target: {fileID: 8744454768884653902, guid: 9d97879a7f728744f9f8f6da0d3dff46, type: 3}
       propertyPath: m_LocalRotation.w

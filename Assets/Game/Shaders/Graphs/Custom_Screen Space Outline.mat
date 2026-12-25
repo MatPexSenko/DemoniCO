@@ -29,10 +29,10 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _ColorThreshold: 0.95
+    - _ColorThreshold: 0.82
     - _ColorWeight: 0
     - _DepthStrength: 18.2
-    - _DepthThreshold: 0.003
+    - _DepthThreshold: 0.0043
     - _DepthWeight: 1
     - _NormalThreshold: 0.93
     - _NormalWeight: 1

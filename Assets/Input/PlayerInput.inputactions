@@ -97,18 +97,18 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "ResetWeapon",
+                    "name": "PickHands",
                     "type": "Button",
-                    "id": "6e648ba1-3774-4297-88c3-2a781bb9b762",
+                    "id": "9bca5d2a-649c-40ed-b116-48b4efa7fef4",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
                 },
                 {
-                    "name": "PickHands",
+                    "name": "ResetWeapon",
                     "type": "Button",
-                    "id": "9bca5d2a-649c-40ed-b116-48b4efa7fef4",
+                    "id": "6e648ba1-3774-4297-88c3-2a781bb9b762",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
