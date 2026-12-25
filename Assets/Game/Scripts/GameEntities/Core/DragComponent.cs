@@ -51,7 +51,7 @@ namespace Game.GameEntities
             x.Rotation = Quaternion.Lerp(x.Rotation, _dragTransform.rotation, 0.3f);
         }
 
-        private void Drop()
+        public void Drop()
         {
             if (_heldEntity == null)
                 return;

@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Game.Weapons;
+using Game.WeaponEntities;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using Zenject;

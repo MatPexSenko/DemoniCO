@@ -93,8 +93,8 @@ namespace Game
         public void Fire()
         {
             var tool = _weaponInventoryComponent.ActiveTool;
-            if (tool != null)
-                tool.Use();
+            // if (tool != null)
+            //     //tool.Use();
         }
 
         public void Rotate(Quaternion moveDirection)

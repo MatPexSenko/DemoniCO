@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Game.Weapons
+namespace Game.WeaponEntities
 {
     [CreateAssetMenu(menuName = "Cleaning Tools", 
         fileName = "CleaningToolScriptableObject")]

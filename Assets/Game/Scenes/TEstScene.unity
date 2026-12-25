@@ -244,6 +244,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &73469927
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 73469928}
+  m_Layer: 7
+  m_Name: <View>
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &73469928
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 73469927}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1610052433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &80857020
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -389,7 +420,7 @@ Transform:
   m_GameObject: {fileID: 155480225}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.32931, y: 1.5799999, z: 1.82661}
+  m_LocalPosition: {x: -2.32931, y: 1.325, z: 1.82661}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2923,11 +2954,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 916957204cd615749ac15ad1f005e541, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.175051
+      value: 4.83
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 916957204cd615749ac15ad1f005e541, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 916957204cd615749ac15ad1f005e541, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3214,7 +3245,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 55b2717dba43af54793567f104d89099, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.959
+      value: -1.093
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 55b2717dba43af54793567f104d89099, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3630,6 +3661,11 @@ Transform:
 --- !u!54 &1610052426 stripped
 Rigidbody:
   m_CorrespondingSourceObject: {fileID: 7216084455006525342, guid: fa5683238a17f6a45b4823f9cf74617b, type: 3}
+  m_PrefabInstance: {fileID: 3471158493480227637}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1610052433 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1225184482759609397, guid: fa5683238a17f6a45b4823f9cf74617b, type: 3}
   m_PrefabInstance: {fileID: 3471158493480227637}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1673781491
@@ -4456,8 +4492,8 @@ Transform:
   m_GameObject: {fileID: 1967807117}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.3224001, y: -6.03731, z: -14.260221}
-  m_LocalScale: {x: 8.8783, y: 8.8783, z: 8.8783}
+  m_LocalPosition: {x: 1.3224, y: -6.03731, z: -14.260221}
+  m_LocalScale: {x: 13.06353, y: 13.06353, z: 13.06353}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1598762873}
@@ -4524,7 +4560,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1894725059617314447, guid: fa5683238a17f6a45b4823f9cf74617b, type: 3}
       propertyPath: m_Name
-      value: MopPickUp
+      value: WeaponPickUp
       objectReference: {fileID: 0}
     - target: {fileID: 1894725059617314447, guid: fa5683238a17f6a45b4823f9cf74617b, type: 3}
       propertyPath: m_Layer
@@ -4548,7 +4584,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 1225184482759609397, guid: fa5683238a17f6a45b4823f9cf74617b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 73469928}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fa5683238a17f6a45b4823f9cf74617b, type: 3}
 --- !u!1001 &4471104256589040861
@@ -4561,11 +4600,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 855473929671931222, guid: abaa5ff31402c6646b4f51da6e5337d4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.65
+      value: 0.395
       objectReference: {fileID: 0}
     - target: {fileID: 855473929671931222, guid: abaa5ff31402c6646b4f51da6e5337d4, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0.133
+      objectReference: {fileID: 0}
+    - target: {fileID: 3206282461982725005, guid: abaa5ff31402c6646b4f51da6e5337d4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3510428215986140658, guid: abaa5ff31402c6646b4f51da6e5337d4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4612,13 +4655,25 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 7578390274030071595, guid: abaa5ff31402c6646b4f51da6e5337d4, type: 3}
+      propertyPath: _owner
+      value: 
+      objectReference: {fileID: 1348452015}
+    - target: {fileID: 7578390274030071595, guid: abaa5ff31402c6646b4f51da6e5337d4, type: 3}
       propertyPath: _firePoint
       value: 
       objectReference: {fileID: 155480228}
     - target: {fileID: 7578390274030071595, guid: abaa5ff31402c6646b4f51da6e5337d4, type: 3}
+      propertyPath: _weapons.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7578390274030071595, guid: abaa5ff31402c6646b4f51da6e5337d4, type: 3}
       propertyPath: _toolSlotsSettings.Mop
       value: 
       objectReference: {fileID: 1000334790}
+    - target: {fileID: 7578390274030071595, guid: abaa5ff31402c6646b4f51da6e5337d4, type: 3}
+      propertyPath: '_weapons.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: dcdb8aa098a9a99429c5aa1f13846a7b, type: 2}
     - target: {fileID: 7578390274030071595, guid: abaa5ff31402c6646b4f51da6e5337d4, type: 3}
       propertyPath: _toolSlotsSettings.Hands
       value: 

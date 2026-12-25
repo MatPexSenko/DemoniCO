@@ -24,11 +24,13 @@ namespace Game.GameEntities
         {
             _condition = condition;
         }
+        
+        public Transform GetFirePoint() => _firePoint;
 
         public void Fire()
         {
             if (_condition.Evaluate())
-                _weaponInventoryComponent.ActiveTool.Use();
+                _weaponInventoryComponent.ActiveTool.PrimaryFire();
         }
     }
 }

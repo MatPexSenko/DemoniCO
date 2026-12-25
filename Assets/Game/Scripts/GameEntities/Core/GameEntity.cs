@@ -3,7 +3,7 @@ using Zenject;
 
 namespace Game.GameEntities
 {
-    [RequireComponent(typeof(GameEntityDebug))]
+    //[RequireComponent(typeof(GameEntityDebug))]
     public class GameEntity : GameObjectContext, IGameEntity
     {
         public T Get<T>() where T : class

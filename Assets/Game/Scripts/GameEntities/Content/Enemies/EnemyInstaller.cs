@@ -42,7 +42,7 @@ namespace Game.GameEntities
             // this.Container.BindInterfacesAndSelfTo<FireComponent>().AsSingle().WithArguments(_firePoint);
             // this.Container.BindInterfacesAndSelfTo<EntityInventoryComponent>().AsSingle().WithArguments(_toolSlotsSettings);
             // this.Container.BindInterfacesAndSelfTo<StatsComponent>().AsSingle().WithArguments(_statsSettings);
-            this.Container.BindInterfacesAndSelfTo<ToolSwapComponent>().AsSingle().WithArguments(Camera.main.transform);
+            //this.Container.BindInterfacesAndSelfTo<ToolSwapComponent>().AsSingle().WithArguments(Camera.main.transform);
             // this.Container.BindInterfacesAndSelfTo<DragComponent>().AsSingle().WithArguments(_dragTransform);
         }
     }

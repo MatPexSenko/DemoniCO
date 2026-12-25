@@ -1,5 +1,8 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using Game.WeaponEntities;
+using UnityEngine;
 using Zenject;
+using WeaponConfig = Game.WeaponEntities.WeaponInstaller;
 
 namespace Game.GameEntities
 {
@@ -25,6 +28,8 @@ namespace Game.GameEntities
         
         [SerializeField]
         private Transform _firePoint;
+
+        [SerializeField] private List<WeaponConfig> _weapons;
         
         [SerializeField]
         private WeaponInventoryComponent.Settings _toolSlotsSettings;
@@ -32,18 +37,52 @@ namespace Game.GameEntities
         [SerializeField]
         private StatsComponent.Settings _statsSettings;
         
+        [SerializeField]
+        private GameEntity _owner;
+        
         public override void InstallBindings()
         {
+            //Вырезать!
+            Container.Bind<WeaponFactory>()
+                .AsSingle();
+            
             this.Container.BindInterfacesAndSelfTo<CharacterComponent>().AsSingle().NonLazy();
             this.Container.BindInterfacesAndSelfTo<TransformComponent>().AsSingle().WithArguments(_transform);
             this.Container.BindInterfacesAndSelfTo<HealthComponent>().AsSingle().WithArguments(_maxHealth);
             this.Container.BindInterfacesAndSelfTo<TeamComponent>().AsSingle().WithArguments(_teamType);
             this.Container.BindInterfacesAndSelfTo<CharacterMotor>().AsSingle().WithArguments(_characterController,_moveSettings);
             this.Container.BindInterfacesAndSelfTo<FireComponent>().AsSingle().WithArguments(_firePoint);
-            this.Container.BindInterfacesAndSelfTo<WeaponInventoryComponent>().AsSingle().WithArguments(_toolSlotsSettings);
+            this.Container.BindInterfacesAndSelfTo<WeaponInventoryComponent>().AsSingle().WithArguments(CreateWeapon(_weapons.ToArray()));
             this.Container.BindInterfacesAndSelfTo<StatsComponent>().AsSingle().WithArguments(_statsSettings);
-            this.Container.BindInterfacesAndSelfTo<ToolSwapComponent>().AsSingle().WithArguments(Camera.main.transform);
+            //this.Container.BindInterfacesAndSelfTo<ToolSwapComponent>().AsSingle().WithArguments(Camera.main.transform);
             this.Container.BindInterfacesAndSelfTo<DragComponent>().AsSingle().WithArguments(_dragTransform);
+        }
+
+        public WeaponInventoryComponent.Settings CreateWeapon(WeaponConfig[] installer)
+        {
+            var factory = new WeaponFactory();
+
+            foreach (var config in installer)
+            {
+                var weapon = factory.Create(config, _owner, _firePoint);
+
+                if (_toolSlotsSettings.HasMopSlot && weapon.Get<WeaponTypeComponent>().Type == WeaponType.Mop)
+                    _toolSlotsSettings.Mop = weapon;
+                
+                if (_toolSlotsSettings.HasTrashBagSlot && weapon.Get<WeaponTypeComponent>().Type == WeaponType.TrashBag)
+                    _toolSlotsSettings.TrashBag = weapon;
+
+                if (_toolSlotsSettings.HasSpecialSlot && weapon.Get<WeaponTypeComponent>().Type == WeaponType.Special)
+                    _toolSlotsSettings.Special = weapon;
+
+                if (_toolSlotsSettings.HasWaterGunSlot && weapon.Get<WeaponTypeComponent>().Type == WeaponType.WaterGun)
+                    _toolSlotsSettings.WaterGun = weapon;
+                
+                if (_toolSlotsSettings.HasHandsSlot && weapon.Get<WeaponTypeComponent>().Type == WeaponType.Hands)
+                    _toolSlotsSettings.Hands = weapon;
+
+            }
+            return _toolSlotsSettings;
         }
     }
 }

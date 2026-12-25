@@ -1,4 +1,5 @@
 using System;
+using Game.WeaponEntities;
 using Modules.Equipments;
 using UnityEngine;
 using Zenject;
@@ -17,9 +18,9 @@ namespace Game
     {
         public event Action ActiveToolChanged;
         
-        private readonly Equipment<WeaponType, WeaponTool> _tools = new();
+        private readonly Equipment<WeaponType, WeaponEntity> _tools = new();
         public WeaponType ActiveSlot { get; private set; } = WeaponType.Hands;
-        public WeaponTool ActiveTool =>
+        public WeaponEntity ActiveTool =>
             _tools.TryGet(ActiveSlot, out var tool)
                 ? tool
                 : null;
@@ -29,37 +30,51 @@ namespace Game
         [Serializable]
         public struct Settings
         {
+            public bool HasHandsSlot;
             public bool HasMopSlot;
             public bool HasTrashBagSlot;
             public bool HasWaterGunSlot;
             public bool HasSpecialSlot;
             
-            public WeaponTool Hands;
-            public WeaponTool Mop;
-            public WeaponTool TrashBag;
-            public WeaponTool WaterGun;
-            public WeaponTool Special;
+            
+            public WeaponEntity Hands;
+            public WeaponEntity Mop;
+            public WeaponEntity TrashBag;
+            public WeaponEntity WaterGun;
+            public WeaponEntity Special;
         }
 
         public WeaponInventoryComponent(Settings settings)
         {
             _settings = settings;
-            
-            _tools.Add(WeaponType.Mop, _settings.Mop);
         }
         
         public void Initialize()
         {
-            _tools.Add(WeaponType.Hands, _settings.Hands);
-            
-            if (_settings.HasMopSlot)
+            if (_settings.HasHandsSlot && _settings.Hands != null)
+                _tools.Add(WeaponType.Hands, _settings.Hands);
+
+            if (_settings.HasMopSlot && _settings.Mop != null)
                 _tools.Add(WeaponType.Mop, _settings.Mop);
-            if (_settings.HasTrashBagSlot)
+
+            if (_settings.HasTrashBagSlot && _settings.TrashBag != null)
                 _tools.Add(WeaponType.TrashBag, _settings.TrashBag);
-            if (_settings.HasWaterGunSlot)
+
+            if (_settings.HasWaterGunSlot && _settings.WaterGun != null)
                 _tools.Add(WeaponType.WaterGun, _settings.WaterGun);
-            if (_settings.HasSpecialSlot)
+
+            if (_settings.HasSpecialSlot && _settings.Special != null)
                 _tools.Add(WeaponType.Special, _settings.Special);
+
+            if (ActiveTool == null)
+            {
+                foreach (var pair in _tools)
+                {
+                    TrySelectActiveSlot(pair.Key);
+                    break;
+                }
+            }
+            ActiveTool?.Select();
         }
         
         public bool IsSlotEnabled(WeaponType slot)
@@ -75,19 +90,20 @@ namespace Game
             };
         }
 
-        private void Equip(WeaponTool tool)
+        private void Equip(WeaponEntity tool)
         {
             var previous = TryGetTool(tool.Slot);
             
             if (previous != tool)
             {
-                previous.Drop();
+                previous.Deselect();
                 ActiveToolChanged?.Invoke();
             }
             _tools.Set(tool.Slot, tool);
+            tool.Select();
         }
 
-        public void TryEquip(WeaponTool tool)
+        public void TryEquip(WeaponEntity tool)
         {
             if (tool == null)
                 throw new ArgumentNullException(nameof(tool));
@@ -98,7 +114,7 @@ namespace Game
             }
         }
 
-        public WeaponTool TryGetTool(WeaponType slot)
+        public WeaponEntity TryGetTool(WeaponType slot)
         {
             return _tools.TryGet(slot, out var tool) ? tool : null;
         }
