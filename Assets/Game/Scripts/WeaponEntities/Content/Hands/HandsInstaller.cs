@@ -16,8 +16,14 @@ namespace Game.WeaponEntities
         [SerializeField, Min(0)]
         private float _cooldown = 0.3f;
 
+        [SerializeField, Min(0f), Tooltip("Секунды от начала замаха до попадания.")]
+        private float _attackDelay = 0.15f;
+
         [SerializeField, Min(0)]
         private float _distance = 3f;
+
+        [SerializeField, Min(0)]
+        private float _hitImpulse = 3f;
 
         [SerializeField]
         private LayerMask _layerMask =
@@ -44,18 +50,18 @@ namespace Game.WeaponEntities
                     damage,
                     cooldown,
                     _distance,
-                    _layerMask));
+                    _layerMask,
+                    _hitImpulse,
+                    _attackDelay));
 
-            var grab = entity.Add(
-                new GrabComponent(
-                    owner.Get<DragComponent>()));
+            var drag = owner.Get<DragComponent>();
 
             var weapon = entity.Get<WeaponComponent>();
 
             weapon.SetPrimary(attack);
-            weapon.SetSecondary(grab);
+            weapon.SetSecondary(drag);
 
-            weapon.OnDeselected += grab.Drop;
+            weapon.OnDeselected += drag.Drop;
         }
     }
 }

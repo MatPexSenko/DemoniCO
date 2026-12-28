@@ -1,45 +1,56 @@
 ﻿using System;
-using Game.WeaponEntities;
+using Game.GameEntities;
 using UnityEngine;
 
 namespace Game.WeaponEntities
 {
-    public sealed class CleanComponent : WeaponComponent.IAction
+    public sealed class CleanComponent : WeaponComponent.ITimedAction
     {
         private readonly Transform _origin;
 
         private readonly BrushComponent _brush;
-        private readonly CleanlinessComponent _cleanliness;
+        private readonly ResourceComponent _cleanliness;
         private readonly HealthComponent _health;
+        private readonly SpreadDirtComponent _spreadDirt;
 
         private readonly float _distance;
         private readonly int _layerMask;
 
+        public Timer Delay { get; }
+
         public CleanComponent(
             Transform origin,
             BrushComponent brush,
-            CleanlinessComponent cleanliness,
+            ResourceComponent cleanliness,
             HealthComponent health,
+            SpreadDirtComponent spreadDirt,
             float distance,
-            int layerMask)
+            int layerMask,
+            float cleanDelay)
         {
             _origin = origin;
             _brush = brush;
             _cleanliness = cleanliness;
             _health = health;
+            _spreadDirt = spreadDirt;
             _distance = distance;
             _layerMask = layerMask;
+            Delay = new Timer(cleanDelay, ApplyCleaning);
         }
 
         public bool CanExecute()
         {
-            return _origin != null &&
+            return !Delay.IsRunning && _origin != null &&
                    _health.IsAlive &&
                    _brush.IsValid;
         }
 
-        public void Execute()
+        public void Execute() => Delay.Start();
+
+        private void ApplyCleaning()
         {
+            if (!CanExecute()) return;
+
             var hits = Physics.RaycastAll(
                 _origin.position,
                 _origin.forward,
@@ -52,57 +63,62 @@ namespace Game.WeaponEntities
 
             Array.Sort(hits, CompareDistance);
 
-            if (hits[0].collider.TryGetComponent<Bucket>(
-                    out var bucket))
+            if (_cleanliness.IsEmpty)
             {
-                Wash(bucket);
+                SpreadOrWash(hits);
                 return;
             }
 
+            var entity = hits[0].collider.GetComponentInParent<GameEntity>();
+            if (TryWash(entity)) return;
+
             foreach (var hit in hits)
             {
-                if (_cleanliness.IsDirty)
+                if (_cleanliness.IsEmpty)
                     break;
 
                 if (hit.collider is not MeshCollider mesh)
                     continue;
 
-                if (!mesh.TryGetComponent<DirtModel>(out var dirt))
-                    continue;
-
-                if (!dirt.isActiveAndEnabled)
+                var target = mesh.GetComponentInParent<GameEntity>();
+                if (!target || !target.Initialized || !target.TryGet<DirtComponent>(out var dirt) || dirt.IsCleaned)
                     continue;
 
                 Clean(dirt, hit.textureCoord);
             }
         }
 
-        private void Clean(DirtModel dirt, Vector2 uv)
+        private bool TryWash(GameEntity entity)
+        {
+            if (!entity || !entity.Initialized || !entity.TryGet<WashComponent>(out var wash))
+                return false;
+
+            if (!_cleanliness.IsFull && wash.TryWash())
+                _cleanliness.Refill();
+            return true;
+        }
+
+        private void SpreadOrWash(RaycastHit[] hits)
+        {
+            foreach (var hit in hits)
+            {
+                var target = hit.collider.GetComponentInParent<GameEntity>();
+                if (target && target.Initialized && target.TryGet<DirtComponent>(out _))
+                    continue;
+
+                if (!TryWash(target)) _spreadDirt.Spread(hit);
+                return;
+            }
+        }
+
+        private void Clean(DirtComponent dirt, Vector2 uv)
         {
             var samples = _brush.BuildSamples(
                 uv,
                 dirt.MaskSize);
 
-            int budget = _cleanliness.Current;
-
-            dirt.CleanSamples(samples, ref budget);
-
-            int spent = _cleanliness.Current - budget;
-
-            _cleanliness.Spend(spent);
-        }
-
-        private void Wash(Bucket bucket)
-        {
-            if (bucket.UseCount <= 0)
-                return;
-
-            if (_cleanliness.IsClean)
-                return;
-
-            bucket.UseCount--;
-
-            _cleanliness.Wash();
+            int spent = dirt.Clean(samples, _cleanliness.Current);
+            _cleanliness.TrySpend(spent);
         }
 
         private static int CompareDistance(

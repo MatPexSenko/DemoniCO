@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.WeaponEntities.HandsInstaller
   _damage: 67
   _cooldown: 0.3
+  _attackDelay: 0.15
   _distance: 3
+  _hitImpulse: 3
   _layerMask:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 1153

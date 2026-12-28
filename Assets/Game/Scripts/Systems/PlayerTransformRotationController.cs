@@ -7,6 +7,8 @@ namespace Game
     {
         [SerializeField] private GameEntity _player;
         [SerializeField] private Transform _cameraTransform;
+        [SerializeField, Min(0f)] private float _heldRotationSensitivity = 0.5f;
+        private DragComponent _drag;
         
         private float cameraRotation;
         private float playerRotation;
@@ -38,9 +40,16 @@ namespace Game
             if (_player == null)
                 return;
 
-            Transform camera = _cameraTransform;
-            
             Vector2 mouseInput = _playerInput.CoreInput.CameraRotate.ReadValue<Vector2>();
+            if (_playerInput.CoreInput.Fire.IsPressed())
+            {
+                _drag ??= _player.Get<DragComponent>();
+                if (_drag.IsHolding)
+                {
+                    _drag.RotateHeld(mouseInput * _heldRotationSensitivity, _cameraTransform.rotation);
+                    return;
+                }
+            }
 
             float mouseX = mouseInput.x * 0.5f;
             float mouseY = mouseInput.y * 0.5f;

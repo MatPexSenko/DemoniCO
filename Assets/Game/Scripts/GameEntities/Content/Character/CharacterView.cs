@@ -31,7 +31,7 @@ namespace Game.GameEntities
         
         [SerializeField]
         private Animator _animatorHands;
-    
+
         [SerializeField]
         private Renderer _renderer;
     
@@ -40,35 +40,39 @@ namespace Game.GameEntities
     
         private float _moveTime;
     
+        private WeaponInventoryComponent _inventory;
+        private FireComponent _fire;
+
+        private void Start()
+        {
+            _inventory = _character.Get<WeaponInventoryComponent>();
+            _fire = _character.Get<FireComponent>();
+            Subscribe();
+        }
+
         private void OnEnable()
         {
-            _character.Get<WeaponInventoryComponent>().ActiveToolChanged += OnWeaponChange;
-            _character.Get<FireComponent>().OnFire += OnFire;
+            if (_inventory != null) Subscribe();
+        }
 
-            OnWeaponChange(_character.Get<WeaponInventoryComponent>().ActiveSlot);
-
-            //_character.Get<MoveComponent>().OnMoved += this.OnMoved;
+        private void Subscribe()
+        {
+            _inventory.ActiveToolChanged += OnWeaponChange;
+            _fire.OnFire += OnFire;
+            OnWeaponChange(_inventory.ActiveSlot);
         }
 
         private void OnWeaponChange(WeaponType obj)
         {
-            if (obj == WeaponType.Hands)
-            {
-                _animatorHands.SetBool(Hands, true);
-                _animatorHands.SetBool(Mop, false);
-                Debug.Log(obj);
-                return;
-            }
-            _animatorHands.SetBool(Hands, false);
-            _animatorHands.SetBool(Mop, true);
-            
-            Debug.Log(obj);
+            _animatorHands.SetBool(Hands, obj != WeaponType.Mop);
+            _animatorHands.SetBool(Mop, obj == WeaponType.Mop);
         }
 
         private void OnDisable()
         {
-            _character.Get<WeaponInventoryComponent>().ActiveToolChanged -= OnWeaponChange;
-            _character.Get<FireComponent>().OnFire -= OnFire;
+            if (_inventory == null) return;
+            _inventory.ActiveToolChanged -= OnWeaponChange;
+            _fire.OnFire -= OnFire;
         }
     
         private void LateUpdate()

@@ -10,9 +10,9 @@
 
         bool Has<T>() where T : class;
 
-        void PrimaryFire();
+        bool PrimaryFire();
 
-        void SecondaryFire();
+        bool SecondaryFire();
 
         void Select();
 

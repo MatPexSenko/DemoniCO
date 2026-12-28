@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Game.WeaponEntities;
+using Game.GameEntities;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using Zenject;
@@ -69,7 +70,7 @@ namespace Game
                 if (hit.collider is MeshCollider mesh && TryGetDirt(mesh, out var dirt))
                 {
                     var samples = BuildSamples(hit.textureCoord, dirt.MaskSize, brushTexture, brushRadiusPixels);
-                    dirt.CleanSamples(samples, ref _currentHealth);
+                    _currentHealth -= dirt.Clean(samples, _currentHealth);
                 }
             }
         }
@@ -112,9 +113,11 @@ namespace Game
             return samples;
         }
 
-        private static bool TryGetDirt(Collider mesh, out DirtModel dirt)
+        private static bool TryGetDirt(Collider mesh, out DirtComponent dirt)
         {
-            return mesh.TryGetComponent(out dirt) && dirt.isActiveAndEnabled;
+            var entity = mesh.GetComponentInParent<GameEntity>();
+            dirt = null;
+            return entity && entity.Initialized && entity.TryGet(out dirt) && !dirt.IsCleaned;
         }
 
         public override void Drop()

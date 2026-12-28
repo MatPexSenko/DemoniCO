@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8352636516846525945}
   - component: {fileID: 1540775083883575827}
-  - component: {fileID: 2801013885974698622}
+  - component: {fileID: 5589437962929255338}
+  - component: {fileID: 3532961692735157842}
   m_Layer: 0
   m_Name: Dirt
   m_TagString: Untagged
@@ -56,7 +57,7 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &2801013885974698622
+--- !u!114 &5589437962929255338
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -65,12 +66,29 @@ MonoBehaviour:
   m_GameObject: {fileID: 4829918307139546365}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9e9afe03ab044ba99c371fb578498b4, type: 3}
+  m_Script: {fileID: 11500000, guid: 9b887ffda7124118aaca301b752f86d9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.DirtModel
-  dirtShape: {fileID: 2800000, guid: f0dd824725a27464391988394e6765c3, type: 3}
-  dirtTexture: {fileID: 2800000, guid: fbe9390331891964d801f544f5cf3449, type: 3}
-  _dirtMaskMaterial: {fileID: 2100000, guid: ed4c62375b8892040a201e4fc6981786, type: 2}
+  m_EditorClassIdentifier: Assembly-CSharp::Game.GameEntities.GameEntity
+  _scriptableObjectInstallers: []
+  _monoInstallers:
+  - {fileID: 3532961692735157842}
+  _installerPrefabs: []
+  _autoRun: 1
+  _kernel: {fileID: 0}
+--- !u!114 &3532961692735157842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4829918307139546365}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc4562af0843a084b840802cb36dc285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.GameEntities.DirtInstaller
+  _dirtShape: {fileID: 2800000, guid: f0dd824725a27464391988394e6765c3, type: 3}
+  _cleanPercent: 90
 --- !u!1 &7960268370404132246
 GameObject:
   m_ObjectHideFlags: 0
@@ -116,7 +134,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2f8a1392b4741598ce1a2137ef941a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.DirtView
-  _dirtModel: {fileID: 2801013885974698622}
+  _dirtTexture: {fileID: 2800000, guid: fbe9390331891964d801f544f5cf3449, type: 3}
+  _dirtMaskMaterial: {fileID: 2100000, guid: ed4c62375b8892040a201e4fc6981786, type: 2}
   _decalProjector: {fileID: 8614723402877076262}
 --- !u!1 &8348433608458257326
 GameObject:

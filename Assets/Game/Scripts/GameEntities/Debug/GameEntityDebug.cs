@@ -169,8 +169,7 @@ namespace Game.GameEntities
         private bool HasDamage => Part<DamageComponent>() != null;
         private bool HasCooldown => Part<CooldownComponent>() != null;
         private bool HasBrush => Part<BrushComponent>() != null;
-        private bool HasCleanliness => Part<CleanlinessComponent>() != null;
-        private bool HasAmmo => Part<AmmoComponent>() != null;
+        private bool HasResource => Part<ResourceComponent>() != null;
 
         [BoxGroup("Active weapon"), ShowInInspector, ReadOnly, ShowIf(nameof(HasWeapon))]
         private string Owner => Part<OwnerComponent>()?.Owner?.Name ?? "Unassigned";
@@ -209,17 +208,11 @@ namespace Game.GameEntities
             set => Part<BrushComponent>()?.SetRadius(value);
         }
 
-        [BoxGroup("Active weapon"), ShowInInspector, ReadOnly, ShowIf(nameof(HasCleanliness))]
-        private string Cleanliness => Part<CleanlinessComponent>() is { } c ? $"{c.Current} / {c.Max}" : "";
+        [BoxGroup("Active weapon"), ShowInInspector, ReadOnly, ShowIf(nameof(HasResource))]
+        private string Resource => Part<ResourceComponent>() is { } r ? $"{r.Current} / {r.Max}" : "";
 
-        [BoxGroup("Active weapon"), ShowInInspector, ReadOnly, ShowIf(nameof(HasAmmo))]
-        private string Ammo => Part<AmmoComponent>() is { } a ? $"{a.Current} / {a.Max}" : "";
-
-        [BoxGroup("Active weapon"), Button, ShowIf(nameof(HasCleanliness))]
-        private void Wash() => Part<CleanlinessComponent>()?.Wash();
-
-        [BoxGroup("Active weapon"), Button, ShowIf(nameof(HasAmmo))]
-        private void Reload() => Part<AmmoComponent>()?.Reload();
+        [BoxGroup("Active weapon"), Button, ShowIf(nameof(HasResource))]
+        private void RefillResource() => Part<ResourceComponent>()?.Refill();
 
         [BoxGroup("Active weapon"), Button, ShowIf(nameof(HasCooldown))]
         private void ResetCooldown() => Part<CooldownComponent>()?.Reset();

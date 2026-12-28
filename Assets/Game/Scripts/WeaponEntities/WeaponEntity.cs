@@ -58,17 +58,9 @@ namespace Game.WeaponEntities
             return _components.ContainsKey(typeof(T));
         }
 
-        public void PrimaryFire()
-        {
-            if (_isSelected)
-                _weaponComponent.PrimaryFire();
-        }
+        public bool PrimaryFire() => _isSelected && _weaponComponent.PrimaryFire();
 
-        public void SecondaryFire()
-        {
-            if (_isSelected)
-                _weaponComponent.SecondaryFire();
-        }
+        public bool SecondaryFire() => _isSelected && _weaponComponent.SecondaryFire();
 
         public void Select()
         {

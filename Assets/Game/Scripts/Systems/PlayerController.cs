@@ -12,6 +12,7 @@ namespace Game
         private GameEntity _player;
         
         private PlayerInput _playerInput;
+        private FireComponent _fire;
 
         private void Awake()
         {
@@ -33,9 +34,8 @@ namespace Game
             // _playerInput.CoreInput.Crouch.performed += Crouch;
             // _playerInput.CoreInput.Crouch.canceled += Crouch;
 
-            _playerInput.CoreInput.Interact.performed += Interact;
-
             _playerInput.CoreInput.Fire.performed += Fire;
+            _playerInput.CoreInput.Fire.canceled += ReleaseFire;
 
             _playerInput.CoreInput.PickMop.performed += ChangeActiveWeaponMop;
             _playerInput.CoreInput.PickTrashBag.performed += ChangeActiveWeaponTrashBag;
@@ -51,7 +51,8 @@ namespace Game
 
         private void SecondaryFire(InputAction.CallbackContext obj)
         {
-            _player?.Get<FireComponent>().SecondaryFire();
+            _fire = _player?.Get<FireComponent>();
+            _fire?.SecondaryFire();
         }
 
         private void ChangeActiveWeaponMop(InputAction.CallbackContext obj)
@@ -66,12 +67,19 @@ namespace Game
 
         private void Fire(InputAction.CallbackContext obj)
         {
-            _player?.Get<FireComponent>().Fire();
+            _fire = _player?.Get<FireComponent>();
+            _fire?.Fire();
         }
 
-        private void Interact(InputAction.CallbackContext obj)
+        private void ReleaseFire(InputAction.CallbackContext obj)
         {
-            _player?.Get<DragComponent>().Drag();
+            if (Application.isFocused) _fire?.ReleaseFire();
+            else _fire?.CancelFire();
+        }
+
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused) _fire?.CancelFire();
         }
 
         private void RunEnd(InputAction.CallbackContext obj)
@@ -94,9 +102,9 @@ namespace Game
             // _playerInput.CoreInput.Crouch.performed -= Crouch;
             // _playerInput.CoreInput.Crouch.canceled -= Crouch;
             
-            _playerInput.CoreInput.Interact.performed -= Interact;
-            
             _playerInput.CoreInput.Fire.performed -= Fire;
+            _playerInput.CoreInput.Fire.canceled -= ReleaseFire;
+            _fire?.CancelFire();
             
             _playerInput.CoreInput.PickMop.performed -= ChangeActiveWeaponMop;
             _playerInput.CoreInput.PickTrashBag.performed -= ChangeActiveWeaponTrashBag;

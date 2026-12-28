@@ -2,21 +2,21 @@
 {
     public sealed class ReloadComponent : WeaponComponent.IAction
     {
-        private readonly AmmoComponent _ammo;
+        private readonly ResourceComponent _resource;
 
-        public ReloadComponent(AmmoComponent ammo)
+        public ReloadComponent(ResourceComponent resource)
         {
-            _ammo = ammo;
+            _resource = resource;
         }
 
         public bool CanExecute()
         {
-            return !_ammo.IsFull;
+            return !_resource.IsFull;
         }
 
         public void Execute()
         {
-            _ammo.Reload();
+            _resource.Refill();
         }
     }
 }

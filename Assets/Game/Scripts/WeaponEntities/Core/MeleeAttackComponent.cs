@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Game.WeaponEntities
 {
     public sealed class MeleeAttackComponent :
-        WeaponComponent.IAction
+        WeaponComponent.ITimedAction
     {
         private readonly Transform _origin;
 
@@ -15,7 +15,9 @@ namespace Game.WeaponEntities
 
         private readonly float _distance;
         private readonly int _layerMask;
+        private readonly float _hitImpulse;
 
+        public Timer Delay { get; }
         public event Action<IGameEntity> OnHit;
 
         public MeleeAttackComponent(
@@ -24,6 +26,8 @@ namespace Game.WeaponEntities
             CooldownComponent cooldown,
             float distance,
             int layerMask,
+            float hitImpulse,
+            float attackDelay,
             HealthComponent durability = null)
         {
             _origin = origin;
@@ -31,12 +35,14 @@ namespace Game.WeaponEntities
             _cooldown = cooldown;
             _distance = distance;
             _layerMask = layerMask;
+            _hitImpulse = hitImpulse;
             _durability = durability;
+            Delay = new Timer(attackDelay, Hit);
         }
 
         public bool CanExecute()
         {
-            if (_origin == null || !_cooldown.IsReady)
+            if (_origin == null || Delay.IsRunning || !_cooldown.IsReady)
                 return false;
 
             if (_durability != null && !_durability.IsAlive)
@@ -48,6 +54,12 @@ namespace Game.WeaponEntities
         public void Execute()
         {
             _cooldown.Start();
+            Delay.Start();
+        }
+
+        private void Hit()
+        {
+            if (!_origin || (_durability != null && !_durability.IsAlive)) return;
 
             if (!Physics.Raycast(
                     _origin.position,
@@ -57,6 +69,10 @@ namespace Game.WeaponEntities
                     _layerMask,
                     QueryTriggerInteraction.Ignore))
                 return;
+
+            var body = hit.rigidbody;
+            if (body && !body.isKinematic && _hitImpulse > 0f)
+                body.AddForceAtPosition(_origin.forward * _hitImpulse, hit.point, ForceMode.Impulse);
 
             var target =
                 hit.collider.GetComponentInParent<GameEntity>();

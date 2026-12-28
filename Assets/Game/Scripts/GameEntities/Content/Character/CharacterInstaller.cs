@@ -45,6 +45,8 @@ namespace Game.GameEntities
             //Вырезать!
             Container.Bind<WeaponFactory>()
                 .AsSingle();
+            Container.Bind<TrashBagFactory>().AsSingle().WithArguments(transform);
+            Container.Bind<DirtFactory>().AsSingle();
             
             this.Container.BindInterfacesAndSelfTo<CharacterComponent>().AsSingle().NonLazy();
             this.Container.BindInterfacesAndSelfTo<TransformComponent>().AsSingle().WithArguments(_transform);

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04bd9cefc0fd00a4a94d1749b9ee111a, type: 3}
+  m_Name: TrashBag
+  m_EditorClassIdentifier: Assembly-CSharp::Game.WeaponEntities.TrashBagInstaller
+  _range: 4
+  _trashMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  _obstacles:
+    serializedVersion: 2
+    m_Bits: 409
+  _fullBag: {fileID: 4050507113009108308, guid: 04b6eb10109b9cf4b9fa4b578c39f428, type: 3}
+  _impulse: 4
