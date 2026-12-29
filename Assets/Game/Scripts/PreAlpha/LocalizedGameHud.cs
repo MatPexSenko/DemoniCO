@@ -20,6 +20,9 @@ namespace Game.PreAlpha
         {
             _health = _player.Get<HealthComponent>();
             Subscribe();
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR && !DEVELOPMENT_BUILD
+            ReleaseTimings.HudReady(this);
+#endif
         }
 
         private void OnEnable()

@@ -23,6 +23,9 @@ namespace Game.PreAlpha
 
             _mainPanel.SetActive(true);
             MenuSettings.ApplyPreferences();
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR && !DEVELOPMENT_BUILD
+            ReleaseTimings.MenuReady(this);
+#endif
         }
 
         private void OnEnable() => SceneManager.sceneUnloaded += OnSceneUnloaded;
@@ -57,6 +60,9 @@ namespace Game.PreAlpha
         {
             if (_loading) return;
             _loading = true;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR && !DEVELOPMENT_BUILD
+            ReleaseTimings.BeginLevel();
+#endif
             SceneManager.LoadSceneAsync("preAlpha");
         }
 
