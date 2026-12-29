@@ -3,7 +3,12 @@ guid: c76ae796f44ddc046a14f97184a0a789
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vase_A.001_1K
+    second: {fileID: 2100000, guid: 71fecb778217e3847ae486b7df1223b5, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

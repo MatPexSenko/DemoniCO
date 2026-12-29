@@ -3,7 +3,12 @@ guid: cbbfe9f8b82ed0341a000c33ba4bc284
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Soda_A.001_1K
+    second: {fileID: 2100000, guid: b075a66e5a0dc774a982ec31b0871909, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

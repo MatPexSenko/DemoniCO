@@ -3,7 +3,12 @@ guid: 1a435bad2c8d74843bac97f82567a241
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bag_B_1K
+    second: {fileID: 2100000, guid: 9f083bd943dd7524a92c64af32b463ef, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

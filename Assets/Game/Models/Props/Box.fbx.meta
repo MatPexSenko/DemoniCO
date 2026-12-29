@@ -3,7 +3,12 @@ guid: 4c9fadb8ff7989245967042ee841bacb
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Carton_A_1K
+    second: {fileID: 2100000, guid: 34c2d4dd491d1f1458c69553fb83c3fa, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,12 @@ guid: 15dba4a097e499f4aa9d0f154939fb30
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Pottery_A.002_1K
+    second: {fileID: 2100000, guid: 070c9a7874bf41245a6031ddee64d3e6, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

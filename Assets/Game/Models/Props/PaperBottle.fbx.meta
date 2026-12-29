@@ -3,7 +3,12 @@ guid: 9cdf1a9db7ad3be4b9898e5b5fc3b45f
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Takeaway_A_1K
+    second: {fileID: 2100000, guid: 9ed4a18948a465b49a62ef15d6d5269c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
