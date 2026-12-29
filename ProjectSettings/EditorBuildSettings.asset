@@ -6,10 +6,19 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Game/Scenes/MainMenu.unity
+    guid: 182c316f0f8d93547b9765d814fe6d08
+  - enabled: 0
     path: Assets/Game/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/GameOOP/Scenes/OOPScene.unity
     guid: cae55434624a6634b90e466725e111ff
+  - enabled: 1
+    path: Assets/Game/Scenes/pre-alpha/preAlpha.unity
+    guid: 563aab0d96a7c3f4c8dec55f6d97cc04
+  - enabled: 1
+    path: Assets/Game/Scenes/LanguageSettings.unity
+    guid: aafb58f301ed2d64ea37c8667170ecdf
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

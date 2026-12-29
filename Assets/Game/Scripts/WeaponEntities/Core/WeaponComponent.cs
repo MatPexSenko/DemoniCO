@@ -37,6 +37,7 @@ namespace Game.WeaponEntities
 
         public event Action OnSelected;
         public event Action OnDeselected;
+        public event Action<IAction, bool> ActionStarted;
 
         public void SetPrimary(IAction action, float repeatInterval = 0f, Func<bool> canRepeat = null)
         {
@@ -64,9 +65,10 @@ namespace Game.WeaponEntities
             return true;
         }
 
-        private void StartAction(IAction action)
+        private void StartAction(IAction action, bool repeated = false)
         {
             _pending = (action as ITimedAction)?.Delay;
+            ActionStarted?.Invoke(action, repeated);
             action.Execute();
         }
 
@@ -87,7 +89,7 @@ namespace Game.WeaponEntities
 
             _elapsed = Math.Max(0f, _elapsed - _repeatInterval) % _repeatInterval;
             if (_canRepeat?.Invoke() == false || !_held.CanExecute()) return false;
-            StartAction(_held);
+            StartAction(_held, true);
             return true;
         }
 

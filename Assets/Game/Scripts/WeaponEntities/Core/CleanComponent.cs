@@ -17,6 +17,7 @@ namespace Game.WeaponEntities
         private readonly int _layerMask;
 
         public Timer Delay { get; }
+        public event Action Washed;
 
         public CleanComponent(
             Transform origin,
@@ -94,7 +95,10 @@ namespace Game.WeaponEntities
                 return false;
 
             if (!_cleanliness.IsFull && wash.TryWash())
+            {
                 _cleanliness.Refill();
+                Washed?.Invoke();
+            }
             return true;
         }
 

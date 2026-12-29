@@ -45,6 +45,13 @@ namespace Game.GameEntities
 
         private void Start()
         {
+            // Existing scenes with the original Arms controller still use Fire.
+            if (_animatorHands.TryGetComponent<HandsAnimationView>(out var hands))
+            {
+                hands.Initialize(_character);
+                return;
+            }
+
             _inventory = _character.Get<WeaponInventoryComponent>();
             _fire = _character.Get<FireComponent>();
             Subscribe();

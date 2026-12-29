@@ -11,6 +11,7 @@ namespace Game.WeaponEntities
         private float _elapsed;
 
         public int SelectedCount => _selected.Count;
+        public event System.Action Collected;
 
         public CollectComponent(ResourceComponent space, TrashDetectorComponent detector)
         {
@@ -57,14 +58,16 @@ namespace Game.WeaponEntities
         public void Release()
         {
             RemoveInvalid();
+            bool collected = false;
             foreach (var item in _selected)
             {
                 if (!_space.IsEmpty && item.TryCollect(this))
-                    _space.TrySpend();
+                    collected |= _space.TrySpend();
                 else
                     item.Release(this);
             }
             _selected.Clear();
+            if (collected) Collected?.Invoke();
         }
 
         public void Cancel()

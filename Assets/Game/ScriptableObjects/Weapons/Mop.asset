@@ -23,7 +23,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 2043
   _brushTexture: {fileID: 2800000, guid: c2defc57de944ae5a7c7ca3db7229a85, type: 3}
-  _brushRadius: 128
+  _brushRadius: 42
   _cleanDistance: 5
   _cleanInterval: 0.3
   _cleanDelay: 0.15

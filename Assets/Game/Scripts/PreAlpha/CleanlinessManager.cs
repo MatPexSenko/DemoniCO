@@ -19,31 +19,46 @@ namespace Game.PreAlpha
         public int CleanedCount => Mathf.Max(0, InitialCount - RemainingCount);
         public float Progress => InitialCount == 0 ? 0f : (float)CleanedCount / InitialCount;
         public bool HasWon { get; private set; }
+        private bool _initialized;
         public event Action OnVictory;
+        public event Action ProgressChanged;
 
         public void Initialize()
         {
             InitialTrash = TrashRemaining;
             InitialDirt = DirtRemaining;
+            _initialized = true;
+            ProgressChanged?.Invoke();
         }
 
-        internal void RegisterTrash() => TrashRemaining++;
-        internal void RegisterDirt() => DirtRemaining++;
+        internal void RegisterTrash()
+        {
+            TrashRemaining++;
+            if (_initialized) ProgressChanged?.Invoke();
+        }
+
+        internal void RegisterDirt()
+        {
+            DirtRemaining++;
+            if (_initialized) ProgressChanged?.Invoke();
+        }
 
         internal void CollectTrash()
         {
             TrashRemaining--;
-            CheckVictory();
+            OnTargetRemoved();
         }
 
         internal void CleanDirt()
         {
             DirtRemaining--;
-            CheckVictory();
+            OnTargetRemoved();
         }
 
-        private void CheckVictory()
+        private void OnTargetRemoved()
         {
+            if (!_initialized) return;
+            ProgressChanged?.Invoke();
             if (HasWon || InitialCount == 0 || CleanedCount * 100 < InitialCount * VictoryPercent)
                 return;
 
