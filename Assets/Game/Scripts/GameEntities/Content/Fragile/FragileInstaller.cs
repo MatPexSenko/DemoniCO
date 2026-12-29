@@ -15,7 +15,8 @@ namespace Game.GameEntities
             Container.Bind<CollisionObserver>().FromInstance(GetComponent<CollisionObserver>());
             Container.Bind<FragileComponent>().AsSingle();
             Container.BindInterfacesAndSelfTo<FallComponent>().AsSingle().WithArguments(_breakHeight);
-            Container.Bind<TrashFactory>().AsSingle();
+            if (!Container.HasBinding<TrashFactory>())
+                Container.Bind<TrashFactory>().AsSingle();
             Container.BindInterfacesTo<RemoveBrokenComponent>().AsSingle().WithArguments(gameObject);
             Container.BindInterfacesTo<SpawnTrashOnBreakComponent>().AsSingle().WithArguments(_debris, gameObject);
         }

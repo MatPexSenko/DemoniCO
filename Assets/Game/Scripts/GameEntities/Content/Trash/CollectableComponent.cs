@@ -12,6 +12,15 @@ namespace Game.GameEntities
         public event Action<Transform> SelectionChanged;
         public event Action Collected;
 
+        internal event Action Respawned;
+
+        internal void Respawn()
+        {
+            IsCollected = false;
+            _collector = null;
+            Respawned?.Invoke();
+        }
+
         public CollectableComponent(Transform transform) => Transform = transform;
 
         public bool IsReservedBy(object collector) => _collector != null && _collector == collector;

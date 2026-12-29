@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
@@ -8,6 +9,33 @@ namespace Game.GameEntities
         private CollectableComponent _item;
         private Renderer _visual;
         private MaterialPropertyBlock _highlight;
+
+        private Stack<TrashView> _pool;
+        private GameEntity _entity;
+        private Rigidbody _body;
+
+        internal void AttachPool(Stack<TrashView> pool, GameEntity entity)
+        {
+            _pool = pool;
+            _entity = entity;
+            _body = GetComponent<Rigidbody>();
+        }
+
+        internal GameEntity Spawn(Vector3 position, Quaternion rotation)
+        {
+            transform.SetPositionAndRotation(position, rotation);
+            gameObject.SetActive(true);
+            if (_body && !_body.isKinematic)
+            {
+                _body.position = position;
+                _body.rotation = rotation;
+                _body.linearVelocity = Vector3.zero;
+                _body.angularVelocity = Vector3.zero;
+                _body.WakeUp();
+            }
+            _item.Respawn();
+            return _entity;
+        }
 
         [Inject]
         private void Construct(CollectableComponent item)
@@ -40,7 +68,13 @@ namespace Game.GameEntities
         private void Collect()
         {
             gameObject.SetActive(false);
-            Destroy(gameObject);
+            if (_pool == null || _pool.Count >= TrashFactory.MaxIdlePerPrefab)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            _visual.SetPropertyBlock(null);
+            _pool.Push(this);
         }
     }
 }

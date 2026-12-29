@@ -33,7 +33,18 @@ namespace Game.GameEntities
             _owner = owner;
         }
 
-        public void Initialize() => _fragile.OnBroken += Spawn;
+        public void Initialize()
+        {
+            _factory.Prepare(_settings.BasePrefab, _owner, 1);
+            int variants = _settings.ShardVariants?.Length ?? 0;
+            int count = Mathf.Max(_settings.MinCount, _settings.MaxCount);
+            if (variants == 0)
+                _factory.Prepare(_settings.ShardPrefab, _owner, count);
+            else
+                foreach (var prefab in _settings.ShardVariants)
+                    _factory.Prepare(prefab, _owner, (count + variants - 1) / variants);
+            _fragile.OnBroken += Spawn;
+        }
 
         private void Spawn(Vector3 point, Vector3 normal)
         {

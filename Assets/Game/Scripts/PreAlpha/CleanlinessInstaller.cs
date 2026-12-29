@@ -12,6 +12,8 @@ namespace Game.PreAlpha
         {
             Container.BindInterfacesAndSelfTo<CleanlinessManager>().AsSingle();
 
+            Container.Bind<TrashFactory>().AsSingle();
+
             // Register targets as their GameEntity contexts are built, including runtime spawns.
             Container.Bind<IDisposable>().To<CleanlinessTarget>().AsSingle()
                 .MoveIntoAllSubContainers().NonLazy();
@@ -23,7 +25,7 @@ namespace Game.PreAlpha
             private readonly CollectableComponent _trash;
             private readonly DirtComponent _dirt;
 
-            public CleanlinessTarget(CleanlinessManager manager,
+            public CleanlinessTarget(CleanlinessManager manager, TrashFactory factory,
                 [Inject(Optional = true, Source = InjectSources.Local)] CollectableComponent trash,
                 [Inject(Optional = true, Source = InjectSources.Local)] DirtComponent dirt)
             {
@@ -33,7 +35,8 @@ namespace Game.PreAlpha
 
                 if (_trash != null && !_trash.IsCollected)
                 {
-                    _manager.RegisterTrash();
+                    if (!factory.PreparingDebris) _manager.RegisterTrash();
+                    _trash.Respawned += _manager.RegisterTrash;
                     _trash.Collected += _manager.CollectTrash;
                 }
 
@@ -46,7 +49,11 @@ namespace Game.PreAlpha
 
             public void Dispose()
             {
-                if (_trash != null) _trash.Collected -= _manager.CollectTrash;
+                if (_trash != null)
+                {
+                    _trash.Respawned -= _manager.RegisterTrash;
+                    _trash.Collected -= _manager.CollectTrash;
+                }
                 if (_dirt != null) _dirt.OnCleaned -= _manager.CleanDirt;
             }
         }
