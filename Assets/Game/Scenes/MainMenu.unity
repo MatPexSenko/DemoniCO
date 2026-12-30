@@ -675,6 +675,8 @@ MonoBehaviour:
   _portraitCamera: {fileID: 477477757}
   _mainPanel: {fileID: 485213074}
   _settingsButton: {fileID: 742382122}
+  _playLabel: {fileID: 1439375362}
+  _settingsLabel: {fileID: 1889864989}
 --- !u!114 &174306638
 MonoBehaviour:
   m_ObjectHideFlags: 0

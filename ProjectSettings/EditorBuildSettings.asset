@@ -14,11 +14,6 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/GameOOP/Scenes/OOPScene.unity
     guid: cae55434624a6634b90e466725e111ff
-  - enabled: 1
-    path: Assets/Game/Scenes/pre-alpha/preAlpha.unity
-    guid: 563aab0d96a7c3f4c8dec55f6d97cc04
-  - enabled: 1
-    path: Assets/Game/Scenes/LanguageSettings.unity
-    guid: aafb58f301ed2d64ea37c8667170ecdf
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: dc2c367fdfa59d649bfce4ea398aa396, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

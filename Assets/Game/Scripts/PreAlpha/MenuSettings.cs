@@ -51,8 +51,15 @@ namespace Game.PreAlpha
             if (_closing) return;
             _closing = true;
             PlayerPrefs.Save();
-            if (SceneManager.sceneCount == 1) SceneManager.LoadSceneAsync("MainMenu");
-            else SceneManager.UnloadSceneAsync(gameObject.scene);
+            // LanguageSettings can also be started directly in the editor.
+            var menu = FindAnyObjectByType<MainMenu>();
+            if (!menu)
+            {
+                SceneManager.LoadSceneAsync("MainMenu");
+                return;
+            }
+            if (!menu.CloseSettings(gameObject.scene, () => _closing = false))
+                _closing = false;
         }
 
         private void SetVolume(float value)
