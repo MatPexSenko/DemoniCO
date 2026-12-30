@@ -99,6 +99,7 @@ namespace Game.WeaponEntities
                 new CleanComponent(
                     firePoint,
                     brush,
+                    owner.Get<MopCleaningJobs>(),
                     cleanliness,
                     health,
                     spreadDirt,
@@ -120,7 +121,7 @@ namespace Game.WeaponEntities
             WeaponComponent weapon = entity.Get<WeaponComponent>();
 
             // Only a new press can leave a stain, even if cleaning used the last resource.
-            weapon.SetPrimary(clean, _cleanInterval, () => !cleanliness.IsEmpty);
+            weapon.SetPrimary(clean, _cleanInterval, clean.CanRepeat);
             weapon.SetSecondary(attack);
         }
     }

@@ -9,6 +9,8 @@ namespace Game.WeaponEntities
         private readonly Transform _origin;
 
         private readonly BrushComponent _brush;
+        private readonly MopCleaningJobs _jobs;
+        private RaycastHit[] _hits = new RaycastHit[16];
         private readonly ResourceComponent _cleanliness;
         private readonly HealthComponent _health;
         private readonly SpreadDirtComponent _spreadDirt;
@@ -22,6 +24,7 @@ namespace Game.WeaponEntities
         public CleanComponent(
             Transform origin,
             BrushComponent brush,
+            MopCleaningJobs jobs,
             ResourceComponent cleanliness,
             HealthComponent health,
             SpreadDirtComponent spreadDirt,
@@ -31,6 +34,8 @@ namespace Game.WeaponEntities
         {
             _origin = origin;
             _brush = brush;
+            _jobs = jobs;
+            _jobs.PrepareBrush(brush);
             _cleanliness = cleanliness;
             _health = health;
             _spreadDirt = spreadDirt;
@@ -48,36 +53,36 @@ namespace Game.WeaponEntities
 
         public void Execute() => Delay.Start();
 
+        internal bool CanRepeat()
+        {
+            // A long frame can end the swing and trigger a repeat before LateTick.
+            _jobs.Complete();
+            return !_cleanliness.IsEmpty;
+        }
+
         private void ApplyCleaning()
         {
             if (!CanExecute()) return;
 
-            var hits = Physics.RaycastAll(
-                _origin.position,
-                _origin.forward,
-                _distance,
-                _layerMask,
-                QueryTriggerInteraction.Ignore);
-
-            if (hits.Length == 0)
-                return;
-
-            Array.Sort(hits, CompareDistance);
+            _jobs.Complete();
+            int count = FindHits();
+            if (count == 0) return;
 
             if (_cleanliness.IsEmpty)
             {
-                SpreadOrWash(hits);
+                SpreadOrWash(count);
                 return;
             }
 
-            var entity = hits[0].collider.GetComponentInParent<GameEntity>();
+            var entity = _hits[0].collider.GetComponentInParent<GameEntity>();
             if (TryWash(entity)) return;
 
-            foreach (var hit in hits)
+            for (int i = 0; i < count; i++)
             {
                 if (_cleanliness.IsEmpty)
                     break;
 
+                var hit = _hits[i];
                 if (hit.collider is not MeshCollider mesh)
                     continue;
 
@@ -85,7 +90,7 @@ namespace Game.WeaponEntities
                 if (!target || !target.Initialized || !target.TryGet<DirtComponent>(out var dirt) || dirt.IsCleaned)
                     continue;
 
-                Clean(dirt, hit.textureCoord);
+                _jobs.Schedule(_brush, dirt, hit.textureCoord, _cleanliness);
             }
         }
 
@@ -102,10 +107,11 @@ namespace Game.WeaponEntities
             return true;
         }
 
-        private void SpreadOrWash(RaycastHit[] hits)
+        private void SpreadOrWash(int count)
         {
-            foreach (var hit in hits)
+            for (int i = 0; i < count; i++)
             {
+                var hit = _hits[i];
                 var target = hit.collider.GetComponentInParent<GameEntity>();
                 if (target && target.Initialized && target.TryGet<DirtComponent>(out _))
                     continue;
@@ -115,21 +121,30 @@ namespace Game.WeaponEntities
             }
         }
 
-        private void Clean(DirtComponent dirt, Vector2 uv)
+        private int FindHits()
         {
-            var samples = _brush.BuildSamples(
-                uv,
-                dirt.MaskSize);
+            var ray = new Ray(_origin.position, _origin.forward);
+            int count;
+            while ((count = Physics.RaycastNonAlloc(ray, _hits, _distance, _layerMask,
+                       QueryTriggerInteraction.Ignore)) == _hits.Length)
+            {
+                // A full buffer can omit the nearest hit. Grow and query again.
+                Array.Resize(ref _hits, _hits.Length * 2);
+            }
 
-            int spent = dirt.Clean(samples, _cleanliness.Current);
-            _cleanliness.TrySpend(spent);
-        }
-
-        private static int CompareDistance(
-            RaycastHit a,
-            RaycastHit b)
-        {
-            return a.distance.CompareTo(b.distance);
+            // Small, usually single-hit ranges. Ignore stale slots from previous casts.
+            for (int i = 1; i < count; i++)
+            {
+                var hit = _hits[i];
+                int j = i;
+                while (j > 0 && _hits[j - 1].distance > hit.distance)
+                {
+                    _hits[j] = _hits[j - 1];
+                    j--;
+                }
+                _hits[j] = hit;
+            }
+            return count;
         }
     }
 }

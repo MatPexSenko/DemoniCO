@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.Collections;
 using UnityEngine;
 
 namespace Game.GameEntities
@@ -8,6 +9,7 @@ namespace Game.GameEntities
     {
         private readonly DirtMaskComponent _mask;
         private readonly int _cleanPercent;
+        private Action _finishPending;
 
         public event Action<float> OnProgressChanged;
         public event Action OnCleaned;
@@ -25,14 +27,38 @@ namespace Game.GameEntities
 
         public int Clean(IReadOnlyList<CleanSample> samples, int budget)
         {
-            if (IsCleaned || budget <= 0 || samples == null) return 0;
+            _finishPending?.Invoke();
+            if (_mask.IsDisposed || IsCleaned || budget <= 0 || samples == null) return 0;
 
             int spent = _mask.Clean(samples, budget);
-            if (spent == 0) return 0;
+            if (spent > 0) NotifyProgress();
+            return spent;
+        }
 
+        internal bool TryCopyMask(NativeList<Color32> buffer)
+        {
+            // Serialize overlapping strokes, even when they come from different owners.
+            _finishPending?.Invoke();
+            if (_mask.IsDisposed || IsCleaned) return false;
+            _mask.CopyTo(buffer);
+            return true;
+        }
+
+        internal void SetPending(Action complete) => _finishPending = complete;
+
+        internal bool ApplyResult(NativeArray<Color32> pixels, CleanJobResult result)
+        {
+            _finishPending = null;
+            if (_mask.IsDisposed || result.Spent == 0) return false;
+            _mask.Apply(pixels, result.RemovedAlpha);
+            NotifyProgress();
+            return true;
+        }
+
+        private void NotifyProgress()
+        {
             OnProgressChanged?.Invoke(Progress);
             if (IsCleaned) OnCleaned?.Invoke();
-            return spent;
         }
     }
 }

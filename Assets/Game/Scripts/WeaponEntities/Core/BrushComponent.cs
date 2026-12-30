@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using Unity.Collections;
 using UnityEngine;
 
 namespace Game.WeaponEntities
@@ -6,93 +8,69 @@ namespace Game.WeaponEntities
     public sealed class BrushComponent
     {
         private readonly Texture2D _texture;
+        private readonly List<RankedPixel> _ranked = new();
+        private static readonly Comparison<RankedPixel> ByDistance =
+            (a, b) => a.Distance.CompareTo(b.Distance);
 
-        private readonly List<CleanSample> _samples = new();
+        private struct RankedPixel
+        {
+            public BrushPixel Pixel;
+            public float Distance;
+        }
 
         public int Radius { get; private set; }
-
-        public bool IsValid =>
-            _texture != null &&
-            _texture.isReadable &&
-            Radius > 0;
+        public bool IsValid => _texture != null && _texture.isReadable && Radius > 0;
 
         public BrushComponent(Texture2D texture, int radius)
         {
             _texture = texture;
-            Radius = Mathf.Max(1, radius);
+            SetRadius(radius);
         }
 
-        public void SetRadius(int radius)
+        public void SetRadius(int radius) => Radius = Mathf.Max(1, radius);
+
+        // Only a nearly empty mop needs center-first order. Preserve the float UV
+        // rounding and List.Sort tie order of the original CleanSample implementation.
+        internal void OrderLimitedStamp(NativeList<BrushPixel> stamp, NativeList<BrushPixel> ordered,
+            Vector2 uv, Vector2Int size, Vector2Int center)
         {
-            Radius = Mathf.Max(1, radius);
-        }
-
-        public IReadOnlyList<CleanSample> BuildSamples(
-            Vector2 hitUv,
-            Vector2Int maskSize)
-        {
-            _samples.Clear();
-
-            if (!IsValid || maskSize.x <= 0 || maskSize.y <= 0)
-                return _samples;
-
-            int diameter = Radius * 2;
-
-            int startX =
-                Mathf.FloorToInt(hitUv.x * maskSize.x) - Radius;
-
-            int startY =
-                Mathf.FloorToInt(hitUv.y * maskSize.y) - Radius;
-
-            int minX = Mathf.Max(0, startX);
-            int minY = Mathf.Max(0, startY);
-
-            int maxX = Mathf.Min(maskSize.x, startX + diameter);
-            int maxY = Mathf.Min(maskSize.y, startY + diameter);
-
-            for (int y = minY; y < maxY; y++)
+            _ranked.Clear();
+            if (_ranked.Capacity < stamp.Length) _ranked.Capacity = stamp.Length;
+            for (int i = 0; i < stamp.Length; i++)
             {
-                for (int x = minX; x < maxX; x++)
-                {
-                    float brushU =
-                        (x - startX + 0.5f) / diameter;
+                var point = stamp[i];
+                int x = center.x + point.X, y = center.y + point.Y;
+                if ((uint)x >= (uint)size.x || (uint)y >= (uint)size.y) continue;
 
-                    float brushV =
-                        (y - startY + 0.5f) / diameter;
-
-                    float strength =
-                        1f - _texture.GetPixelBilinear(
-                            brushU, brushV).g;
-
-                    if (strength <= 0f)
-                        continue;
-
-                    var pixelUv = new Vector2(
-                        (x + 0.5f) / maskSize.x,
-                        (y + 0.5f) / maskSize.y);
-
-                    _samples.Add(
-                        new CleanSample(pixelUv, strength));
-                }
+                var pixelUV = new Vector2((x + 0.5f) / size.x, (y + 0.5f) / size.y);
+                var delta = Vector2.Scale(pixelUV - uv, size);
+                _ranked.Add(new RankedPixel { Pixel = point, Distance = delta.sqrMagnitude });
             }
+            _ranked.Sort(ByDistance);
+            ordered.ResizeUninitialized(_ranked.Count);
+            for (int i = 0; i < _ranked.Count; i++) ordered[i] = _ranked[i].Pixel;
+        }
 
-            var textureSize = new Vector2(
-                maskSize.x,
-                maskSize.y);
+        internal void BuildStamp(NativeList<BrushPixel> stamp)
+        {
+            stamp.Clear();
+            if (!IsValid) return;
 
-            _samples.Sort((a, b) =>
+            int diameter = checked(Radius * 2);
+            int capacity = checked(diameter * diameter);
+            if (stamp.Capacity < capacity) stamp.Capacity = capacity;
+            for (int y = 0; y < diameter; y++)
+            for (int x = 0; x < diameter; x++)
             {
-                Vector2 offsetA =
-                    Vector2.Scale(a.Uv - hitUv, textureSize);
-
-                Vector2 offsetB =
-                    Vector2.Scale(b.Uv - hitUv, textureSize);
-
-                return offsetA.sqrMagnitude
-                    .CompareTo(offsetB.sqrMagnitude);
-            });
-
-            return _samples;
+                float u = (x + 0.5f) / diameter;
+                float v = (y + 0.5f) / diameter;
+                float strength = 1f - _texture.GetPixelBilinear(u, v).g;
+                if (strength <= 0f) continue;
+                stamp.AddNoResize(new BrushPixel
+                {
+                    X = x - Radius, Y = y - Radius, Keep = 1f - Mathf.Clamp01(strength)
+                });
+            }
         }
     }
 }
